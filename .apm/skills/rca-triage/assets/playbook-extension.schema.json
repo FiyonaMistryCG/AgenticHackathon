@@ -1,0 +1,40 @@
+{
+  "$comment": "JSON Schema Draft 2020-12. Validate with jsonschema.Draft202012Validator (incident_to_fix.rca.playbook).",
+  "title": "RCA triage playbook extension",
+  "description": "Team-provided extension to the rca-triage playbook (i2f.playbook.yaml). Adds triage steps, each inserted after an existing step via the 'after' anchor (appended at the end when omitted), and adds failure categories to the base set.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": { "const": 1 },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "instructions"],
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "title": { "type": "string", "minLength": 1 },
+          "instructions": { "type": "string", "minLength": 1 },
+          "after": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "$ref": "#/$defs/identifier" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+  }
+}

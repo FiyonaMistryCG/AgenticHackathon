@@ -1,0 +1,96 @@
+diff --git a/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs b/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
+index 6fee8b4..430d431 100644
+--- a/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
++++ b/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
+@@ -1,5 +1,4 @@
+ using System.Net.Http.Json;
+-using Microsoft.Extensions.Options;
+ using SampleShop.Contracts;
+ 
+ namespace SampleShop.FulfilmentWorker.Dependencies;
+@@ -9,30 +8,16 @@ public sealed class PaymentDeclinedException : Exception
+     public PaymentDeclinedException(string message) : base(message) { }
+ }
+ 
+-/// <summary>
+-/// Client for the (stubbed) payment gateway. Builds the HttpClient per charge so changes to the
+-/// PaymentGateway options (base address, timeout) apply without restarting the worker.
+-/// </summary>
++/// <summary>Typed client for the (stubbed) payment gateway. The timeout is applied via <see cref="HttpClient.Timeout"/>.</summary>
+ public sealed class PaymentGatewayClient
+ {
+-    private readonly DependencyTransport _transport;
+-    private readonly IOptionsMonitor<PaymentGatewayOptions> _options;
++    private readonly HttpClient _http;
+ 
+-    public PaymentGatewayClient(DependencyTransport transport, IOptionsMonitor<PaymentGatewayOptions> options)
+-    {
+-        _transport = transport;
+-        _options = options;
+-    }
++    public PaymentGatewayClient(HttpClient http) => _http = http;
+ 
+     public async Task ChargeAsync(OrderPlaced order, CancellationToken cancellationToken = default)
+     {
+-        var options = _options.CurrentValue;
+-        using var http = new HttpClient(_transport.CreatePaymentGatewayHandler(options))
+-        {
+-            BaseAddress = new Uri(options.BaseAddress),
+-            Timeout = TimeSpan.FromMilliseconds(options.TimeoutMs),
+-        };
+-        using var response = await http.PostAsJsonAsync(
++        using var response = await _http.PostAsJsonAsync(
+             "charges",
+             new { orderId = order.OrderId, amount = order.TotalAmount, currency = order.Currency },
+             cancellationToken).ConfigureAwait(false);
+diff --git a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+index 087017a..b45cfd3 100644
+--- a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
++++ b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+@@ -37,7 +37,15 @@ public static class FulfilmentWorkerSetup
+                 return new TransientRetryHandler(options.MaxRetries, options.RetryBaseDelayMs);
+             });
+ 
+-        services.AddSingleton<PaymentGatewayClient>();
++        services.AddHttpClient<PaymentGatewayClient>((sp, http) =>
++            {
++                var options = sp.GetRequiredService<IOptions<PaymentGatewayOptions>>().Value;
++                http.BaseAddress = new Uri(options.BaseAddress);
++                http.Timeout = TimeSpan.FromMilliseconds(options.TimeoutMs);
++            })
++            .ConfigurePrimaryHttpMessageHandler(sp =>
++                sp.GetRequiredService<DependencyTransport>().CreatePaymentGatewayHandler(
++                    sp.GetRequiredService<IOptions<PaymentGatewayOptions>>().Value));
+ 
+         services.AddTransient<OrderConsumer>();
+         return services;
+diff --git a/tests/FulfilmentWorker.Tests/PaymentConnectionReuseTests.cs b/tests/FulfilmentWorker.Tests/PaymentConnectionReuseTests.cs
+new file mode 100644
+index 0000000..03a182d
+--- /dev/null
++++ b/tests/FulfilmentWorker.Tests/PaymentConnectionReuseTests.cs
+@@ -0,0 +1,24 @@
++namespace SampleShop.FulfilmentWorker.Tests;
++
++/// <summary>Payment calls must reuse pooled connections instead of opening a new socket per charge.</summary>
++public class PaymentConnectionReuseTests
++{
++    [Fact]
++    public async Task Many_orders_do_not_exhaust_the_host_port_range()
++    {
++        const int orders = 20;
++        await using var shop = new SampleShopHarness(new Dictionary<string, string?>
++        {
++            ["PaymentGateway:StubLatencyMs"] = "0",
++            ["PaymentGateway:StubEphemeralPorts"] = "8",
++        });
++
++        for (var i = 0; i < orders; i++)
++        {
++            await shop.Orders.PlaceOrderAsync(SampleShopHarness.SampleRequest());
++        }
++
++        Assert.Equal(orders, await shop.DrainAsync());
++        Assert.Empty(await shop.Bus.PeekDeadLettersAsync(OrderQueueWorker.OrdersQueue));
++    }
++}

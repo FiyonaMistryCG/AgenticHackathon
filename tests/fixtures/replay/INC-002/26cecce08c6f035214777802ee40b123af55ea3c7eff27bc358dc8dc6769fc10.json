@@ -1,0 +1,10 @@
+{
+  "conversation_key": "2160765b4b9b31d2a2c9f1518c882f16531e6138435ac48561850f24fb931136",
+  "prompt_hash": "26cecce08c6f035214777802ee40b123af55ea3c7eff27bc358dc8dc6769fc10",
+  "response": {
+    "content": "{\"tool\": \"get_diff_excerpt\", \"arguments\": {\"commit_id\": \"0058e06394bc253b744902f11fd3ea9eb363aa66\", \"paths\": [\"contracts/order-placed.v1.sample.json\", \"src/OrderService/Orders/OrderPlacementService.cs\", \"src/Shared.Contracts/ContractSerializer.cs\", \"src/Shared.Contracts/OrderPlaced.cs\"], \"max_chars\": 1500}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

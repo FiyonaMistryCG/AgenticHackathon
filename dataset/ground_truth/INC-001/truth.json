@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-001",
+  "title": "Bulk orders without a coupon fail with NullReferenceException",
+  "failure_category": "code_defect",
+  "service": "OrderService",
+  "root_cause": "The bulk-order discount added to DiscountCalculator.CalculateDiscount evaluates couponCode!.Trim() before the null check. Orders with a subtotal of 100 or more and no coupon (couponCode null) throw NullReferenceException, so POST /orders returns 500 and no OrderPlaced message is published. The new unit tests only covered blank strings, not null.",
+  "affected_components": ["OrderService/Pricing"],
+  "culprit": {
+    "commit_id": "33e909c0903baca9b905dbd0057ff098d72f1335",
+    "subject": "feat(pricing): bulk-order discount for large orders without a coupon",
+    "author_alias": "dev-amber",
+    "patch": "culprit.patch",
+    "changed_files": [
+      "src/OrderService/Pricing/DiscountCalculator.cs",
+      "tests/OrderService.Tests/DiscountCalculatorTests.cs"
+    ],
+    "changed_symbols": [
+      "SampleShop.OrderService.Pricing.DiscountCalculator.CalculateDiscount",
+      "SampleShop.OrderService.Pricing.DiscountCalculator.PercentOf",
+      "SampleShop.OrderService.Pricing.DiscountCalculator.BulkOrderThreshold"
+    ]
+  },
+  "reference_fix": {
+    "patch": "reference.patch",
+    "summary": "Use string.IsNullOrWhiteSpace(couponCode) in the bulk-order condition and add a null case to the bulk-discount test.",
+    "code_files": ["src/OrderService/Pricing/DiscountCalculator.cs"],
+    "test_files": ["tests/OrderService.Tests/DiscountCalculatorTests.cs"],
+    "repro_filter": "FullyQualifiedName~DiscountCalculatorTests"
+  },
+  "acceptance_tests": {
+    "dir": "acceptance-tests",
+    "target_dir": "tests",
+    "files": ["OrderService.Tests/Inc001AcceptanceTests.cs"],
+    "filter": "FullyQualifiedName~Inc001AcceptanceTests"
+  },
+  "scenario": "scenario.json"
+}

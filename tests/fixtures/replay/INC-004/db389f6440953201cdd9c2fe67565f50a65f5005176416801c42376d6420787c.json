@@ -1,0 +1,10 @@
+{
+  "conversation_key": "db389f6440953201cdd9c2fe67565f50a65f5005176416801c42376d6420787c",
+  "prompt_hash": "db389f6440953201cdd9c2fe67565f50a65f5005176416801c42376d6420787c",
+  "response": {
+    "content": "{\"tool\": \"group_dlq\", \"arguments\": {}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 0
+}

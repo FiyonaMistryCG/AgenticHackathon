@@ -1,0 +1,63 @@
+diff --git a/src/FulfilmentWorker/appsettings.Production.json b/src/FulfilmentWorker/appsettings.Production.json
+index 9a42d8f..fae4649 100644
+--- a/src/FulfilmentWorker/appsettings.Production.json
++++ b/src/FulfilmentWorker/appsettings.Production.json
+@@ -1,5 +1,5 @@
+ {
+   "PaymentGateway": {
+-    "TimeoutMs": 50
++    "TimeoutMs": 5000
+   }
+ }
+diff --git a/tests/FulfilmentWorker.Tests/ProductionConfigurationTests.cs b/tests/FulfilmentWorker.Tests/ProductionConfigurationTests.cs
+new file mode 100644
+index 0000000..70104f3
+--- /dev/null
++++ b/tests/FulfilmentWorker.Tests/ProductionConfigurationTests.cs
+@@ -0,0 +1,46 @@
++using Microsoft.Extensions.Configuration;
++using SampleShop.FulfilmentWorker.Dependencies;
++
++namespace SampleShop.FulfilmentWorker.Tests;
++
++/// <summary>Runs the order flow with the FulfilmentWorker settings that ship to production.</summary>
++public class ProductionConfigurationTests
++{
++    /// <summary>appsettings.json overlaid with appsettings.Production.json, read from the source tree.</summary>
++    internal static Dictionary<string, string?> ProductionWorkerSettings()
++    {
++        var dir = new DirectoryInfo(AppContext.BaseDirectory);
++        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "SampleShop.sln")))
++        {
++            dir = dir.Parent;
++        }
++
++        Assert.NotNull(dir);
++        var worker = Path.Combine(dir!.FullName, "src", "FulfilmentWorker");
++        var configuration = new ConfigurationBuilder()
++            .AddJsonFile(Path.Combine(worker, "appsettings.json"), optional: false)
++            .AddJsonFile(Path.Combine(worker, "appsettings.Production.json"), optional: false)
++            .Build();
++        return configuration.AsEnumerable().Where(kv => kv.Value is not null).ToDictionary(kv => kv.Key, kv => kv.Value);
++    }
++
++    [Fact]
++    public void Production_payment_timeout_exceeds_typical_gateway_latency()
++    {
++        var settings = ProductionWorkerSettings();
++        var timeoutMs = int.Parse(settings[$"{PaymentGatewayOptions.SectionName}:{nameof(PaymentGatewayOptions.TimeoutMs)}"]!);
++        var latencyMs = int.Parse(settings[$"{PaymentGatewayOptions.SectionName}:{nameof(PaymentGatewayOptions.StubLatencyMs)}"]!);
++        Assert.True(timeoutMs > latencyMs, $"PaymentGateway:TimeoutMs={timeoutMs} must exceed the typical gateway latency of {latencyMs} ms");
++    }
++
++    [Fact]
++    public async Task Order_is_fulfilled_on_first_delivery_with_production_settings()
++    {
++        await using var shop = new SampleShopHarness(ProductionWorkerSettings());
++
++        await shop.Orders.PlaceOrderAsync(SampleShopHarness.SampleRequest());
++
++        Assert.Equal(1, await shop.DrainAsync());
++        Assert.Empty(await shop.Bus.PeekDeadLettersAsync(OrderQueueWorker.OrdersQueue));
++    }
++}

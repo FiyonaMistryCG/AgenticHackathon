@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-005",
+  "failure_category": "resource_exhaustion",
+  "timeline": {
+    "culprit_committed_at": "2026-01-23T15:12:40Z",
+    "onset_at": "2026-01-24T11:15:09Z",
+    "alert_at": "2026-01-24T11:31:00Z",
+    "window_minutes": 45
+  },
+  "incident": {
+    "source_format": "ticket_markdown",
+    "service": "FulfilmentWorker",
+    "severity": "Sev2",
+    "title": "Payments fail intermittently under morning peak load",
+    "description": "On-call ticket: from about 11:15 UTC, during the morning order peak, a growing share of payment calls from FulfilmentWorker fail with socket errors. Restarting a worker instance helps for a while, then failures return. Payment provider reports healthy."
+  },
+  "reproduction": {
+    "how": "Push sustained order volume through FulfilmentWorker. PaymentGatewayClient builds a new HttpClient and primary handler per charge, so every charge takes a new ephemeral port that stays in TIME_WAIT; once StubEphemeralPorts are used up, charges fail with HttpRequestException (SocketException AddressAlreadyInUse).",
+    "harness_test_project": "tests/FulfilmentWorker.Tests",
+    "worker_settings": {"PaymentGateway:StubEphemeralPorts": "64", "PaymentGateway:StubLatencyMs": "120"},
+    "max_delivery_count": 10,
+    "orders_before_onset": 64,
+    "failing_request": {"customerId": "cust-0042", "items": [{"sku": "SKU-TEE-M", "quantity": 1}], "couponCode": null}
+  },
+  "traffic": {"failing_requests": 58, "healthy_requests": 64},
+  "symptoms": {
+    "logs": [
+      {
+        "service": "FulfilmentWorker",
+        "component": "SampleShop.FulfilmentWorker.Consumers.OrderConsumer",
+        "level": "Error",
+        "message": "Fulfilment of order {order_id} failed on delivery {delivery_count}",
+        "exception_type": "System.Net.Http.HttpRequestException",
+        "exception_message": "Only one usage of each socket address (protocol/network address/port) is normally permitted. (payments.sampleshop.invalid:80)",
+        "inner_exception_type": "System.Net.Sockets.SocketException",
+        "stack": [
+          "at SampleShop.FulfilmentWorker.Dependencies.EphemeralPortPool.Lease(Uri target) in /app/src/FulfilmentWorker/Dependencies/StubHandlers.cs:line 69",
+          "at SampleShop.FulfilmentWorker.Dependencies.StubPaymentGatewayHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Dependencies/StubHandlers.cs:line 98",
+          "at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)",
+          "at SampleShop.FulfilmentWorker.Dependencies.PaymentGatewayClient.ChargeAsync(OrderPlaced order, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs:line 35",
+          "at SampleShop.FulfilmentWorker.Consumers.OrderConsumer.HandleAsync(BusMessage message, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Consumers/OrderConsumer.cs:line 41"
+        ],
+        "per": "delivery"
+      },
+      {
+        "service": "FulfilmentWorker",
+        "component": "SampleShop.FulfilmentWorker.Consumers.OrderConsumer",
+        "level": "Information",
+        "message": "Order {order_id} fulfilled",
+        "per": "healthy_request"
+      }
+    ],
+    "spans": [
+      {"service": "FulfilmentWorker", "operation": "orders process", "kind": "consumer", "status": "ERROR", "status_description": "HttpRequestException: Only one usage of each socket address (protocol/network address/port) is normally permitted. (payments.sampleshop.invalid:80)", "attributes": {"messaging.destination.name": "orders", "exception.type": "System.Net.Http.HttpRequestException"}, "per": "delivery"},
+      {"service": "FulfilmentWorker", "operation": "POST", "kind": "client", "parent": "orders process", "status": "ERROR", "status_description": "Only one usage of each socket address (protocol/network address/port) is normally permitted.", "attributes": {"http.request.method": "POST", "url.full": "http://payments.sampleshop.invalid/charges", "error.type": "System.Net.Http.HttpRequestException"}, "per": "delivery"}
+    ],
+    "dlq": {
+      "entity": "orders",
+      "dead_letter_reason": "MaxDeliveryCountExceeded",
+      "dead_letter_error_description": "Message could not be consumed after 10 delivery attempts.",
+      "delivery_count": 10,
+      "application_properties": ["traceparent", "Diagnostic-Id", "correlationId", "messageType", "contractVersion"],
+      "body_template": {"orderId": "{order_id}", "customerId": "{customer_id}", "items": [{"sku": "SKU-TEE-M", "quantity": 1}], "couponCode": null, "totalAmount": 19.99, "currency": "EUR", "placedAt": "{placed_at}"},
+      "per": "failing_request"
+    }
+  },
+  "sensitive_data_templates": [
+    {"service": "FulfilmentWorker", "component": "SampleShop.FulfilmentWorker.Diagnostics", "level": "Warning", "message": "Socket table dump from {IP_ADDRESS}: diag login password={PASSWORD}; affected patient-portal order MRN {MRN}"}
+  ],
+  "noise_commits": [
+    {"subject": "chore(deps): bump stub latency default to 120 ms", "files": ["src/FulfilmentWorker/Dependencies/DependencyOptions.cs"]},
+    {"subject": "test(worker): payment timeout exhausts deliveries", "files": ["tests/FulfilmentWorker.Tests/OrderFlowTests.cs"]}
+  ]
+}

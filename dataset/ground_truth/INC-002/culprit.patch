@@ -1,0 +1,93 @@
+diff --git a/contracts/order-placed.v1.sample.json b/contracts/order-placed.v1.sample.json
+index b1275af..97666ec 100644
+--- a/contracts/order-placed.v1.sample.json
++++ b/contracts/order-placed.v1.sample.json
+@@ -1 +1 @@
+-{"orderId":"ord-000001","customerId":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":2}],"couponCode":"WELCOME10","totalAmount":22.50,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}
++{"orderId":"ord-000001","customerRef":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":2}],"couponCode":"WELCOME10","totalAmount":22.50,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}
+diff --git a/src/OrderService/Orders/OrderPlacementService.cs b/src/OrderService/Orders/OrderPlacementService.cs
+index 6f49904..32b51b2 100644
+--- a/src/OrderService/Orders/OrderPlacementService.cs
++++ b/src/OrderService/Orders/OrderPlacementService.cs
+@@ -52,7 +52,7 @@ public sealed class OrderPlacementService
+         var order = new OrderPlaced
+         {
+             OrderId = _ids.Next(),
+-            CustomerId = request.CustomerId!,
++            CustomerRef = request.CustomerId!,
+             Items = lines,
+             CouponCode = string.IsNullOrWhiteSpace(request.CouponCode) ? null : request.CouponCode.Trim(),
+             TotalAmount = subtotal - discount,
+diff --git a/src/Shared.Contracts/ContractSerializer.cs b/src/Shared.Contracts/ContractSerializer.cs
+index 16b305e..e416e56 100644
+--- a/src/Shared.Contracts/ContractSerializer.cs
++++ b/src/Shared.Contracts/ContractSerializer.cs
+@@ -52,7 +52,7 @@ public static partial class ContractSerializer
+     {
+         var errors = new List<string>();
+         if (string.IsNullOrEmpty(message.OrderId)) errors.Add("/orderId must be non-empty");
+-        if (string.IsNullOrEmpty(message.CustomerId)) errors.Add("/customerId must be non-empty");
++        if (string.IsNullOrEmpty(message.CustomerRef)) errors.Add("/customerRef must be non-empty");
+         if (message.Items is null || message.Items.Count == 0) errors.Add("/items must contain at least one line");
+         else
+         {
+diff --git a/src/Shared.Contracts/OrderPlaced.cs b/src/Shared.Contracts/OrderPlaced.cs
+index 16483ad..5c97fdc 100644
+--- a/src/Shared.Contracts/OrderPlaced.cs
++++ b/src/Shared.Contracts/OrderPlaced.cs
+@@ -15,8 +15,9 @@ public sealed record OrderPlaced
+     [JsonPropertyName("orderId")]
+     public required string OrderId { get; init; }
+ 
+-    [JsonPropertyName("customerId")]
+-    public required string CustomerId { get; init; }
++    /// <summary>CRM customer reference (formerly customerId).</summary>
++    [JsonPropertyName("customerRef")]
++    public required string CustomerRef { get; init; }
+ 
+     [JsonPropertyName("items")]
+     public required IReadOnlyList<OrderLine> Items { get; init; }
+diff --git a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+index 9b9718f..24de5d6 100644
+--- a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
++++ b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+@@ -37,7 +37,7 @@ public class OrderFlowTests
+         {
+             await shop.Bus.PublishAsync(Queue, new OutgoingMessage(
+                 "msg-bad-1",
+-                """{"orderId":"ord-9","customerRef":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":1}],"couponCode":null,"totalAmount":12.5,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}""",
++                """{"orderId":"ord-9","customerId":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":1}],"couponCode":null,"totalAmount":12.5,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}""",
+                 CorrelationId: "ord-9"));
+         }
+ 
+@@ -46,7 +46,7 @@ public class OrderFlowTests
+         var dead = Assert.Single(await shop.Bus.PeekDeadLettersAsync(Queue));
+         Assert.Equal(DeadLetterReasons.DeserializationFailed, dead.DeadLetterReason);
+         Assert.Equal(1, dead.DeliveryCount);
+-        Assert.Contains("customerRef", dead.DeadLetterErrorDescription, StringComparison.Ordinal);
++        Assert.Contains("customerId", dead.DeadLetterErrorDescription, StringComparison.Ordinal);
+         Assert.True(dead.ApplicationProperties.ContainsKey(MessageProperties.TraceParent));
+         Assert.Equal("ord-9", dead.ApplicationProperties[MessageProperties.CorrelationId]);
+     }
+diff --git a/tests/Shared.Tests/OrderPlacedContractTests.cs b/tests/Shared.Tests/OrderPlacedContractTests.cs
+index fddf8e1..faeba28 100644
+--- a/tests/Shared.Tests/OrderPlacedContractTests.cs
++++ b/tests/Shared.Tests/OrderPlacedContractTests.cs
+@@ -10,7 +10,7 @@ public class OrderPlacedContractTests
+     private static OrderPlaced Sample() => new()
+     {
+         OrderId = "ord-000001",
+-        CustomerId = "cust-0001",
++        CustomerRef = "cust-0001",
+         Items = [new OrderLine { Sku = "SKU-MUG-RED", Quantity = 2 }],
+         CouponCode = "WELCOME10",
+         TotalAmount = 22.50m,
+@@ -46,7 +46,7 @@ public class OrderPlacedContractTests
+     [Fact]
+     public void Renamed_required_field_is_a_contract_violation()
+     {
+-        var body = File.ReadAllText(GoldenPath).Replace("\"customerId\"", "\"customerRef\"", StringComparison.Ordinal);
++        var body = File.ReadAllText(GoldenPath).Replace("\"customerRef\"", "\"customerId\"", StringComparison.Ordinal);
+         var ex = Assert.Throws<ContractViolationException>(() => ContractSerializer.DeserializeOrderPlaced(body));
+         Assert.Contains("OrderPlaced v1", ex.Message, StringComparison.Ordinal);
+     }

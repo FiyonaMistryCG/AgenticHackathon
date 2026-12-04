@@ -1,0 +1,66 @@
+diff --git a/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs b/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
+index 430d431..6fee8b4 100644
+--- a/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
++++ b/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
+@@ -1,4 +1,5 @@
+ using System.Net.Http.Json;
++using Microsoft.Extensions.Options;
+ using SampleShop.Contracts;
+ 
+ namespace SampleShop.FulfilmentWorker.Dependencies;
+@@ -8,16 +9,30 @@ public sealed class PaymentDeclinedException : Exception
+     public PaymentDeclinedException(string message) : base(message) { }
+ }
+ 
+-/// <summary>Typed client for the (stubbed) payment gateway. The timeout is applied via <see cref="HttpClient.Timeout"/>.</summary>
++/// <summary>
++/// Client for the (stubbed) payment gateway. Builds the HttpClient per charge so changes to the
++/// PaymentGateway options (base address, timeout) apply without restarting the worker.
++/// </summary>
+ public sealed class PaymentGatewayClient
+ {
+-    private readonly HttpClient _http;
++    private readonly DependencyTransport _transport;
++    private readonly IOptionsMonitor<PaymentGatewayOptions> _options;
+ 
+-    public PaymentGatewayClient(HttpClient http) => _http = http;
++    public PaymentGatewayClient(DependencyTransport transport, IOptionsMonitor<PaymentGatewayOptions> options)
++    {
++        _transport = transport;
++        _options = options;
++    }
+ 
+     public async Task ChargeAsync(OrderPlaced order, CancellationToken cancellationToken = default)
+     {
+-        using var response = await _http.PostAsJsonAsync(
++        var options = _options.CurrentValue;
++        using var http = new HttpClient(_transport.CreatePaymentGatewayHandler(options))
++        {
++            BaseAddress = new Uri(options.BaseAddress),
++            Timeout = TimeSpan.FromMilliseconds(options.TimeoutMs),
++        };
++        using var response = await http.PostAsJsonAsync(
+             "charges",
+             new { orderId = order.OrderId, amount = order.TotalAmount, currency = order.Currency },
+             cancellationToken).ConfigureAwait(false);
+diff --git a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+index b45cfd3..087017a 100644
+--- a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
++++ b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+@@ -37,15 +37,7 @@ public static class FulfilmentWorkerSetup
+                 return new TransientRetryHandler(options.MaxRetries, options.RetryBaseDelayMs);
+             });
+ 
+-        services.AddHttpClient<PaymentGatewayClient>((sp, http) =>
+-            {
+-                var options = sp.GetRequiredService<IOptions<PaymentGatewayOptions>>().Value;
+-                http.BaseAddress = new Uri(options.BaseAddress);
+-                http.Timeout = TimeSpan.FromMilliseconds(options.TimeoutMs);
+-            })
+-            .ConfigurePrimaryHttpMessageHandler(sp =>
+-                sp.GetRequiredService<DependencyTransport>().CreatePaymentGatewayHandler(
+-                    sp.GetRequiredService<IOptions<PaymentGatewayOptions>>().Value));
++        services.AddSingleton<PaymentGatewayClient>();
+ 
+         services.AddTransient<OrderConsumer>();
+         return services;

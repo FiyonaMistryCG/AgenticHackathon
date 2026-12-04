@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python ./scripts/i2f_mask_hook.py prompt", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|MultiEdit|NotebookEdit|Bash|Grep|WebFetch|WebSearch|Task|bash|powershell|view|create|edit|fs_read|fs_write|execute_bash|.*mcp.*",
+        "hooks": [
+          { "type": "command", "command": "python ./scripts/i2f_mask_hook.py tool-input", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

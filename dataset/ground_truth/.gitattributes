@@ -1,0 +1,2 @@
+# Patches must keep LF endings or `git apply` fails against the LF sample-app history.
+* text eol=lf

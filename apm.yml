@@ -1,0 +1,34 @@
+# APM manifest for the Incident-to-Fix Kit (https://microsoft.github.io/apm/).
+# `includes: auto` packs everything under .apm/. Catalog metadata (capability,
+# industry, owner, artifact list, runtime dependencies) lives in catalog.yml at the
+# repository root, which is not packed.
+#
+# MCP dependency: `i2f-tools` is the kit's governed mode (server-side tool policy,
+# masking, audit trail, run controller and Approval_Gate). The package is still usable
+# without it: every skill documents a launcher path through the bundled engine
+# (`python <rca-triage skill folder>/scripts/i2f_engine.py <subcommand>`), and the
+# hooks (masking, approval gate, audit log) run without the server.
+# No secrets here: the server env uses ${VAR} references resolved by each harness.
+
+name: incident-to-fix
+version: 0.1.0
+description: Governed agentic kit that turns .NET/Azure incidents into evidence-cited RCAs and draft-PR fixes with human approval.
+author: "Incident-to-Fix"        
+license: MIT
+includes: auto
+dependencies:
+  apm: []
+  mcp:
+    - name: i2f-tools
+      registry: false
+      transport: stdio
+      command: uv
+      args:
+        - run
+        - --project
+        - "${I2F_HOME}"
+        - python
+        - -m
+        - incident_to_fix.mcp_server
+      env:
+        I2F_CONFIG: "${I2F_CONFIG}"

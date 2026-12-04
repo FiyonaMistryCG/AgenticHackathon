@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-004",
+  "title": "Orders dead-lettered during Inventory API 503 bursts after the retry handler was removed",
+  "failure_category": "dependency_failure",
+  "service": "FulfilmentWorker",
+  "root_cause": "The culprit commit removed the TransientRetryHandler from the InventoryApiClient HttpClient pipeline in FulfilmentWorkerSetup, relying on broker redelivery instead. During a burst of transient HTTP 503 responses from the Inventory API, each delivery fails on the first 503, InventoryApiClient throws InventoryUnavailableException, and messages exhaust MaxDeliveryCount and are dead-lettered with MaxDeliveryCountExceeded. The existing test was edited to expect redeliveries, which hid the regression.",
+  "affected_components": ["FulfilmentWorker/Dependencies"],
+  "culprit": {
+    "commit_id": "08900b2afb88ce5ea74918830cdf5c7ef50a05d5",
+    "subject": "refactor(worker): drop custom inventory retry handler, rely on broker redelivery",
+    "author_alias": "dev-dune",
+    "patch": "culprit.patch",
+    "changed_files": [
+      "src/FulfilmentWorker/FulfilmentWorkerSetup.cs",
+      "tests/FulfilmentWorker.Tests/OrderFlowTests.cs"
+    ],
+    "changed_symbols": [
+      "SampleShop.FulfilmentWorker.FulfilmentWorkerSetup.AddFulfilmentWorker",
+      "SampleShop.FulfilmentWorker.Dependencies.TransientRetryHandler"
+    ]
+  },
+  "reference_fix": {
+    "patch": "reference.patch",
+    "summary": "Re-register TransientRetryHandler on the InventoryApiClient pipeline, restore the original retry test, and add a test where a 503 burst must not dead-letter the order.",
+    "code_files": ["src/FulfilmentWorker/FulfilmentWorkerSetup.cs"],
+    "test_files": [
+      "tests/FulfilmentWorker.Tests/InventoryRetryTests.cs",
+      "tests/FulfilmentWorker.Tests/OrderFlowTests.cs"
+    ],
+    "repro_filter": "FullyQualifiedName~InventoryRetryTests|FullyQualifiedName~OrderFlowTests"
+  },
+  "acceptance_tests": {
+    "dir": "acceptance-tests",
+    "target_dir": "tests",
+    "files": ["FulfilmentWorker.Tests/Inc004AcceptanceTests.cs"],
+    "filter": "FullyQualifiedName~Inc004AcceptanceTests"
+  },
+  "scenario": "scenario.json"
+}

@@ -1,0 +1,10 @@
+{
+  "conversation_key": "2160765b4b9b31d2a2c9f1518c882f16531e6138435ac48561850f24fb931136",
+  "prompt_hash": "35f11288b6964dbec313e7e5dd64bb4cd85490c7e0cace4c5df114b9e90e694b",
+  "response": {
+    "content": "{\"tool\": \"get_diff_excerpt\", \"arguments\": {\"commit_id\": \"ee14eeeaa4a40987fbe6aa140bdfea40cad50a7d\", \"paths\": [\"src/FulfilmentWorker/appsettings.Production.json\"], \"max_chars\": 1500}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

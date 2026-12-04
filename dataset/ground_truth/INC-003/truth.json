@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-003",
+  "title": "Payments time out in production after PaymentGateway:TimeoutMs was set to 50",
+  "failure_category": "configuration_error",
+  "service": "FulfilmentWorker",
+  "root_cause": "The culprit commit changed PaymentGateway:TimeoutMs in src/FulfilmentWorker/appsettings.Production.json from 5000 to 50 (milliseconds). The payment gateway normally answers in about 120 ms, so HttpClient cancels every charge with TaskCanceledException after 50 ms; OrderConsumer throws, the message is abandoned and redelivered until MaxDeliveryCount, then dead-lettered with MaxDeliveryCountExceeded.",
+  "affected_components": ["FulfilmentWorker/Dependencies"],
+  "culprit": {
+    "commit_id": "ee14eeeaa4a40987fbe6aa140bdfea40cad50a7d",
+    "subject": "config(payments): fail fast on slow payment gateway in production",
+    "author_alias": "dev-cedar",
+    "patch": "culprit.patch",
+    "changed_files": ["src/FulfilmentWorker/appsettings.Production.json"],
+    "changed_symbols": ["PaymentGateway:TimeoutMs"]
+  },
+  "reference_fix": {
+    "patch": "reference.patch",
+    "summary": "Restore PaymentGateway:TimeoutMs to 5000 in appsettings.Production.json and add tests that run the order flow with the shipped production settings.",
+    "code_files": ["src/FulfilmentWorker/appsettings.Production.json"],
+    "test_files": ["tests/FulfilmentWorker.Tests/ProductionConfigurationTests.cs"],
+    "repro_filter": "FullyQualifiedName~ProductionConfigurationTests"
+  },
+  "acceptance_tests": {
+    "dir": "acceptance-tests",
+    "target_dir": "tests",
+    "files": ["FulfilmentWorker.Tests/Inc003AcceptanceTests.cs"],
+    "filter": "FullyQualifiedName~Inc003AcceptanceTests"
+  },
+  "scenario": "scenario.json"
+}

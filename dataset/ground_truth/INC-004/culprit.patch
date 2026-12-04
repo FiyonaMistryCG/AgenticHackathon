@@ -1,0 +1,41 @@
+diff --git a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+index b45cfd3..861403b 100644
+--- a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
++++ b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+@@ -30,12 +30,7 @@ public static class FulfilmentWorkerSetup
+                 http.BaseAddress = new Uri(options.BaseAddress);
+             })
+             .ConfigurePrimaryHttpMessageHandler(sp =>
+-                new StubInventoryHandler(sp.GetRequiredService<IOptions<InventoryApiOptions>>().Value.StubTransientFailures))
+-            .AddHttpMessageHandler(sp =>
+-            {
+-                var options = sp.GetRequiredService<IOptions<InventoryApiOptions>>().Value;
+-                return new TransientRetryHandler(options.MaxRetries, options.RetryBaseDelayMs);
+-            });
++                new StubInventoryHandler(sp.GetRequiredService<IOptions<InventoryApiOptions>>().Value.StubTransientFailures));
+ 
+         services.AddHttpClient<PaymentGatewayClient>((sp, http) =>
+             {
+diff --git a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+index 9b9718f..c5b3a63 100644
+--- a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
++++ b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+@@ -52,16 +52,15 @@ public class OrderFlowTests
+     }
+ 
+     [Fact]
+-    public async Task Transient_inventory_failures_are_retried_and_the_order_completes()
++    public async Task Transient_inventory_failures_are_retried_by_redelivery_and_the_order_completes()
+     {
+         await using var shop = new SampleShopHarness(new Dictionary<string, string?>
+         {
+             ["InventoryApi:StubTransientFailures"] = "2",
+-            ["InventoryApi:MaxRetries"] = "3",
+         });
+         await shop.Orders.PlaceOrderAsync(SampleShopHarness.SampleRequest());
+ 
+-        Assert.Equal(1, await shop.DrainAsync());
++        Assert.Equal(3, await shop.DrainAsync());
+         Assert.Empty(await shop.Bus.PeekDeadLettersAsync(Queue));
+     }
+ 

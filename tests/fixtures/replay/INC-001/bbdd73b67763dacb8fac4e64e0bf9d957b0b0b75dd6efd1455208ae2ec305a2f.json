@@ -1,0 +1,10 @@
+{
+  "conversation_key": "bbdd73b67763dacb8fac4e64e0bf9d957b0b0b75dd6efd1455208ae2ec305a2f",
+  "prompt_hash": "bbdd73b67763dacb8fac4e64e0bf9d957b0b0b75dd6efd1455208ae2ec305a2f",
+  "response": {
+    "content": "{\"tool\": \"read_source_file\", \"arguments\": {\"path\": \"src/OrderService/Pricing/DiscountCalculator.cs\"}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 0
+}

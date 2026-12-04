@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SampleShop.Shared.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shared.Contracts\Shared.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Shared.Messaging\Shared.Messaging.csproj" />
+    <ProjectReference Include="..\..\src\Shared.Observability\Shared.Observability.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\contracts\*.json" Link="contracts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

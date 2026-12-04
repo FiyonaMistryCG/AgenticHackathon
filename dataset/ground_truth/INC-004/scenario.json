@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-004",
+  "failure_category": "dependency_failure",
+  "timeline": {
+    "culprit_committed_at": "2026-01-21T10:05:00Z",
+    "onset_at": "2026-01-21T16:40:27Z",
+    "alert_at": "2026-01-21T16:52:00Z",
+    "window_minutes": 30
+  },
+  "incident": {
+    "source_format": "alert_json",
+    "service": "FulfilmentWorker",
+    "severity": "Sev3",
+    "title": "Order fulfilment failures during Inventory API degradation",
+    "description": "Azure Monitor alert: FulfilmentWorker exception rate above threshold since 16:40 UTC and dead-lettered messages on queue 'orders'. The Inventory API reported short bursts of HTTP 503 at the same time; earlier 503 bursts did not cause dead-letters."
+  },
+  "reproduction": {
+    "how": "Run the order flow while the Inventory API stub returns a burst of HTTP 503 longer than MaxDeliveryCount. Without TransientRetryHandler each 503 fails the delivery immediately; the message is abandoned and finally dead-lettered.",
+    "harness_test_project": "tests/FulfilmentWorker.Tests",
+    "worker_settings": {"InventoryApi:StubTransientFailures": "40", "InventoryApi:MaxRetries": "3"},
+    "max_delivery_count": 10,
+    "failing_request": {"customerId": "cust-0042", "items": [{"sku": "SKU-CAP-01", "quantity": 2}], "couponCode": "SPRING15"}
+  },
+  "traffic": {"failing_requests": 4, "healthy_requests": 46},
+  "symptoms": {
+    "logs": [
+      {
+        "service": "FulfilmentWorker",
+        "component": "SampleShop.FulfilmentWorker.Consumers.OrderConsumer",
+        "level": "Error",
+        "message": "Fulfilment of order {order_id} failed on delivery {delivery_count}",
+        "exception_type": "SampleShop.FulfilmentWorker.Dependencies.InventoryUnavailableException",
+        "exception_message": "Inventory reservation for order {order_id} failed with HTTP 503.",
+        "stack": [
+          "at SampleShop.FulfilmentWorker.Dependencies.InventoryApiClient.ReserveAsync(OrderPlaced order, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Dependencies/InventoryApiClient.cs:line 26",
+          "at SampleShop.FulfilmentWorker.Consumers.OrderConsumer.HandleAsync(BusMessage message, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Consumers/OrderConsumer.cs:line 40"
+        ],
+        "per": "delivery"
+      },
+      {
+        "service": "FulfilmentWorker",
+        "component": "System.Net.Http.HttpClient.InventoryApiClient.ClientHandler",
+        "level": "Information",
+        "message": "Received HTTP response headers after {elapsed_ms}ms - 503",
+        "per": "delivery"
+      }
+    ],
+    "spans": [
+      {"service": "FulfilmentWorker", "operation": "orders process", "kind": "consumer", "status": "ERROR", "status_description": "InventoryUnavailableException: Inventory reservation for order {order_id} failed with HTTP 503.", "attributes": {"messaging.destination.name": "orders", "exception.type": "SampleShop.FulfilmentWorker.Dependencies.InventoryUnavailableException"}, "per": "delivery"},
+      {"service": "FulfilmentWorker", "operation": "POST", "kind": "client", "parent": "orders process", "status": "ERROR", "status_description": "503", "attributes": {"http.request.method": "POST", "url.full": "http://inventory.sampleshop.invalid/reservations", "http.response.status_code": "503", "http.request.resend_count": "0"}, "per": "delivery"}
+    ],
+    "dlq": {
+      "entity": "orders",
+      "dead_letter_reason": "MaxDeliveryCountExceeded",
+      "dead_letter_error_description": "Message could not be consumed after 10 delivery attempts.",
+      "delivery_count": 10,
+      "application_properties": ["traceparent", "Diagnostic-Id", "correlationId", "messageType", "contractVersion"],
+      "body_template": {"orderId": "{order_id}", "customerId": "{customer_id}", "items": [{"sku": "SKU-CAP-01", "quantity": 2}], "couponCode": "SPRING15", "totalAmount": 25.50, "currency": "EUR", "placedAt": "{placed_at}"},
+      "per": "failing_request"
+    }
+  },
+  "sensitive_data_templates": [
+    {"service": "FulfilmentWorker", "component": "SampleShop.FulfilmentWorker.Dependencies.InventoryApiClient", "level": "Warning", "message": "Inventory endpoint {IP_ADDRESS} unhealthy; fallback store {CONNECTION_STRING}"}
+  ],
+  "noise_commits": [
+    {"subject": "perf(inventory): reduce retry base delay to 20 ms", "files": ["src/FulfilmentWorker/appsettings.json"]},
+    {"subject": "docs(worker): explain dead-letter dispositions", "files": ["src/FulfilmentWorker/Consumers/OrderConsumer.cs"]}
+  ]
+}

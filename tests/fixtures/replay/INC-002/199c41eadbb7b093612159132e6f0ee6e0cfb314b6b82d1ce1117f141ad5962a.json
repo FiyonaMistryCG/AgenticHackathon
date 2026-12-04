@@ -1,0 +1,10 @@
+{
+  "conversation_key": "db389f6440953201cdd9c2fe67565f50a65f5005176416801c42376d6420787c",
+  "prompt_hash": "199c41eadbb7b093612159132e6f0ee6e0cfb314b6b82d1ce1117f141ad5962a",
+  "response": {
+    "content": "{\"tool\": \"submit_findings\", \"arguments\": {\"category\": \"dead_letter\", \"findings\": {\"category\": \"dead_letter\", \"findings\": [{\"category\": \"dead_letter\", \"summary\": \"31 messages dead-lettered on orders with DeserializationFailed (delivery count 1-1): OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.; contract check fails at /customerId, /customerRef\", \"evidence\": [{\"id\": \"D1\", \"source_type\": \"dlq_message\", \"source_id\": \"msg-0042\", \"excerpt\": \"DeserializationFailed: OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.\"}, {\"id\": \"D2\", \"source_type\": \"dlq_message\", \"source_id\": \"msg-0043\", \"excerpt\": \"DeserializationFailed: OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.\"}], \"data\": {\"dead_letter_reason\": \"DeserializationFailed\", \"dead_letter_error_description\": \"OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.\", \"count\": 31, \"delivery_count_range\": [1, 1], \"entity\": [\"orders\"], \"type\": [\"SampleShop.Contracts.OrderPlaced\"], \"contract\": \"OrderPlaced v1\", \"failing_fields\": [\"/customerId\", \"/customerRef\"]}}]}}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 2
+}

@@ -1,0 +1,10 @@
+{
+  "incident_id": "INC-002",
+  "title": "orders dead-letter queue growing",
+  "timestamp": "2026-01-15T10:05:00Z",
+  "service": "FulfilmentWorker",
+  "severity": "Sev2",
+  "description": "Azure Monitor alert: dead-letter message count on queue 'orders' exceeded 20 at 10:05 UTC. Orders placed since about 09:58 UTC are not being fulfilled. OrderService reports no errors.",
+  "source": "azure-monitor (synthetic)",
+  "correlation_ids": []
+}

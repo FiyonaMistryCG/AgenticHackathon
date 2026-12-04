@@ -1,0 +1,32 @@
+# SCRIPTED DEMO SCENARIO - authored by the kit developers with knowledge of the seeded
+# defect. Read only by incident_to_fix.model.scripted.ScriptedDemoProvider when
+# recording replay fixtures; never reachable through i2f-tools. Not model output.
+incident_id: INC-005
+rca:
+  failure_category: resource_exhaustion
+  summary: >-
+    Under peak load payment charges fail with HttpRequestException (socket address
+    already in use) and messages are dead-lettered.
+  statement: >-
+    Commit {top_commit} made PaymentGatewayClient build a new HttpClient and handler for
+    every charge. Each handler opens its own connection pool and leaves sockets in
+    TIME_WAIT, so sustained order volume exhausts the ephemeral port range and charges
+    fail until the messages are dead-lettered.
+  cite: [telemetry, dead_letter, change]
+  affected_components: [FulfilmentWorker/Dependencies]
+  confidence: 0.78
+  alternative_hypotheses:
+    - hypothesis: Payment gateway capacity problem.
+      rejected_because: >-
+        The failure is a client-side SocketException while leasing a local port, not a
+        gateway response, and it scales with this host's request volume.
+  recommended_fix:
+    description: >-
+      Restore the IHttpClientFactory typed client for PaymentGatewayClient so
+      connections are pooled, and add a test that charges reuse connections.
+    files:
+      - src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
+      - src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+fix:
+  read_file: src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs
+  patch_file: INC-005.fix.patch

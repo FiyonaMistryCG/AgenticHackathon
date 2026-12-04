@@ -1,0 +1,10 @@
+{
+  "conversation_key": "555991d67e9a477656e04f7e8a3a0304768a1702b2e50062996940fdfdacae98",
+  "prompt_hash": "515135d773a0de89cf6dd41d865cc146261c8841cf7248c7862f5862fcbed885",
+  "response": {
+    "content": "{\"tool\": \"verify_fix\", \"arguments\": {}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 2
+}

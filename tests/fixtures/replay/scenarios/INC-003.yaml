@@ -1,0 +1,31 @@
+# SCRIPTED DEMO SCENARIO - authored by the kit developers with knowledge of the seeded
+# defect. Read only by incident_to_fix.model.scripted.ScriptedDemoProvider when
+# recording replay fixtures; never reachable through i2f-tools. Not model output.
+#
+# Deliberately below the 0.6 confidence threshold: demonstrates the manual
+# investigation route (no Fix_Drafter, RCA presented at the gate, nothing published).
+incident_id: INC-003
+rca:
+  failure_category: configuration_error
+  summary: >-
+    Since about 14:00 UTC payment charges time out after 50 ms (HttpClient.Timeout of
+    0.05 seconds); orders are retried and dead-lettered.
+  statement: >-
+    The PaymentGateway client times out after 0.05 s, far below the gateway's normal
+    response time, which points at a production timeout setting rather than a gateway
+    outage. The top-ranked change is {top_commit}, but the evidence does not yet show
+    which configuration source supplies the 50 ms value in production.
+  cite: [telemetry, dead_letter]
+  affected_components: [FulfilmentWorker/Dependencies]
+  confidence: 0.45
+  alternative_hypotheses:
+    - hypothesis: Payment provider outage.
+      rejected_because: >-
+        The provider status page shows no outage and every failure is a client-side
+        cancellation at exactly 0.05 s, not a server error.
+  recommended_fix:
+    description: >-
+      Manual investigation: confirm the effective PaymentGateway:TimeoutMs in the
+      production configuration and restore a timeout above the gateway's response time.
+    files:
+      - src/FulfilmentWorker/appsettings.Production.json

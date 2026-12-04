@@ -1,0 +1,89 @@
+diff --git a/contracts/order-placed.v1.sample.json b/contracts/order-placed.v1.sample.json
+index 97666ec..b1275af 100644
+--- a/contracts/order-placed.v1.sample.json
++++ b/contracts/order-placed.v1.sample.json
+@@ -1 +1 @@
+-{"orderId":"ord-000001","customerRef":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":2}],"couponCode":"WELCOME10","totalAmount":22.50,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}
++{"orderId":"ord-000001","customerId":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":2}],"couponCode":"WELCOME10","totalAmount":22.50,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}
+diff --git a/src/Shared.Contracts/ContractSerializer.cs b/src/Shared.Contracts/ContractSerializer.cs
+index e416e56..d17710a 100644
+--- a/src/Shared.Contracts/ContractSerializer.cs
++++ b/src/Shared.Contracts/ContractSerializer.cs
+@@ -52,7 +52,7 @@ public static partial class ContractSerializer
+     {
+         var errors = new List<string>();
+         if (string.IsNullOrEmpty(message.OrderId)) errors.Add("/orderId must be non-empty");
+-        if (string.IsNullOrEmpty(message.CustomerRef)) errors.Add("/customerRef must be non-empty");
++        if (string.IsNullOrEmpty(message.CustomerRef)) errors.Add("/customerId must be non-empty");
+         if (message.Items is null || message.Items.Count == 0) errors.Add("/items must contain at least one line");
+         else
+         {
+diff --git a/src/Shared.Contracts/OrderPlaced.cs b/src/Shared.Contracts/OrderPlaced.cs
+index 5c97fdc..fe03321 100644
+--- a/src/Shared.Contracts/OrderPlaced.cs
++++ b/src/Shared.Contracts/OrderPlaced.cs
+@@ -15,8 +15,11 @@ public sealed record OrderPlaced
+     [JsonPropertyName("orderId")]
+     public required string OrderId { get; init; }
+ 
+-    /// <summary>CRM customer reference (formerly customerId).</summary>
+-    [JsonPropertyName("customerRef")]
++    /// <summary>
++    /// CRM customer reference. Serialised as <c>customerId</c>: v1 wire names are frozen because
++    /// deployed consumers reject unknown or missing members. A rename needs a new contract version.
++    /// </summary>
++    [JsonPropertyName("customerId")]
+     public required string CustomerRef { get; init; }
+ 
+     [JsonPropertyName("items")]
+diff --git a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+index 24de5d6..9b9718f 100644
+--- a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
++++ b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+@@ -37,7 +37,7 @@ public class OrderFlowTests
+         {
+             await shop.Bus.PublishAsync(Queue, new OutgoingMessage(
+                 "msg-bad-1",
+-                """{"orderId":"ord-9","customerId":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":1}],"couponCode":null,"totalAmount":12.5,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}""",
++                """{"orderId":"ord-9","customerRef":"cust-0001","items":[{"sku":"SKU-MUG-RED","quantity":1}],"couponCode":null,"totalAmount":12.5,"currency":"EUR","placedAt":"2026-01-15T09:58:02+00:00"}""",
+                 CorrelationId: "ord-9"));
+         }
+ 
+@@ -46,7 +46,7 @@ public class OrderFlowTests
+         var dead = Assert.Single(await shop.Bus.PeekDeadLettersAsync(Queue));
+         Assert.Equal(DeadLetterReasons.DeserializationFailed, dead.DeadLetterReason);
+         Assert.Equal(1, dead.DeliveryCount);
+-        Assert.Contains("customerId", dead.DeadLetterErrorDescription, StringComparison.Ordinal);
++        Assert.Contains("customerRef", dead.DeadLetterErrorDescription, StringComparison.Ordinal);
+         Assert.True(dead.ApplicationProperties.ContainsKey(MessageProperties.TraceParent));
+         Assert.Equal("ord-9", dead.ApplicationProperties[MessageProperties.CorrelationId]);
+     }
+diff --git a/tests/Shared.Tests/OrderPlacedContractTests.cs b/tests/Shared.Tests/OrderPlacedContractTests.cs
+index faeba28..c992dd2 100644
+--- a/tests/Shared.Tests/OrderPlacedContractTests.cs
++++ b/tests/Shared.Tests/OrderPlacedContractTests.cs
+@@ -26,6 +26,15 @@ public class OrderPlacedContractTests
+         Assert.True(JsonNode.DeepEquals(golden, actual), $"expected {golden?.ToJsonString()} got {actual?.ToJsonString()}");
+     }
+ 
++    [Fact]
++    public void Serialised_message_uses_only_v1_wire_names()
++    {
++        var json = JsonNode.Parse(ContractSerializer.Serialize(Sample()))!.AsObject();
++        Assert.Equal(
++            ["couponCode", "currency", "customerId", "items", "orderId", "placedAt", "totalAmount"],
++            json.Select(p => p.Key).Order(StringComparer.Ordinal));
++    }
++
+     [Fact]
+     public void Golden_sample_round_trips()
+     {
+@@ -46,7 +55,7 @@ public class OrderPlacedContractTests
+     [Fact]
+     public void Renamed_required_field_is_a_contract_violation()
+     {
+-        var body = File.ReadAllText(GoldenPath).Replace("\"customerRef\"", "\"customerId\"", StringComparison.Ordinal);
++        var body = File.ReadAllText(GoldenPath).Replace("\"customerId\"", "\"customerRef\"", StringComparison.Ordinal);
+         var ex = Assert.Throws<ContractViolationException>(() => ContractSerializer.DeserializeOrderPlaced(body));
+         Assert.Contains("OrderPlaced v1", ex.Message, StringComparison.Ordinal);
+     }

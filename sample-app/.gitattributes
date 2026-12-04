@@ -1,0 +1,2 @@
+# LF everywhere so seeded-incident patches apply and commit SHAs are reproducible on any OS.
+* text=auto eol=lf

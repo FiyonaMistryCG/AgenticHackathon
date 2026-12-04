@@ -1,0 +1,29 @@
+# Incident-to-Fix default configuration.
+# - Mock adapters only: runs offline against the Synthetic_Dataset.
+# - No secrets: credential-shaped keys accept only ${ENV_VAR} references.
+# - There is intentionally no approval-related setting; the Approval_Gate cannot be bypassed.
+model:
+  provider: azure_openai
+  model_id: gpt-4o
+  endpoint: "${I2F_MODEL_ENDPOINT}"
+  temperature: 0.1
+  max_tokens: 4096
+adapters:
+  telemetry: mock
+  dead_letter: mock
+  source_control: mock
+  pull_request: mock
+thresholds:
+  confidence: 0.6
+  specialist_timeout_s: 120
+  lookback_days: 7
+  max_candidates: 5
+fix:
+  max_revisions: 2
+masking:
+  custom_rules: ./i2f.masking.yaml
+  vault: memory          # memory | encrypted_file
+playbook:
+  extension: null
+dataset:
+  root: ./dataset

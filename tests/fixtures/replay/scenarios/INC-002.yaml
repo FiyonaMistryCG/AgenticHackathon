@@ -1,0 +1,39 @@
+# SCRIPTED DEMO SCENARIO - authored by the kit developers with knowledge of the seeded
+# defect. Read only by incident_to_fix.model.scripted.ScriptedDemoProvider when
+# recording replay fixtures; never reachable through i2f-tools. Not model output.
+incident_id: INC-002
+rca:
+  failure_category: message_contract_mismatch
+  summary: >-
+    Every OrderPlaced message published since about 09:58 UTC is dead-lettered by
+    FulfilmentWorker with DeserializationFailed because the producer now sends
+    customerRef instead of the v1 field customerId.
+  statement: >-
+    Commit {top_commit} renamed the OrderPlaced v1 wire field customerId to customerRef
+    in Shared.Contracts without a new contract version. FulfilmentWorker's strict v1
+    deserialiser rejects the unknown customerRef member, so OrderConsumer fails on the
+    first delivery and every new message is dead-lettered with DeserializationFailed.
+  cite: [dead_letter, telemetry, change]
+  affected_components: [Shared.Contracts, FulfilmentWorker/OrderConsumer]
+  confidence: 0.86
+  alternative_hypotheses:
+    - hypothesis: Transient broker or lock-expiry problem causing redelivery exhaustion.
+      rejected_because: >-
+        Messages are dead-lettered on delivery 1 with DeserializationFailed, not
+        MaxDeliveryCountExceeded, and the error names the unmapped customerRef property.
+    - hypothesis: Malformed messages from a single bad producer instance.
+      rejected_because: >-
+        All dead-lettered messages since 09:58 fail identically and the failure starts
+        right after the contract commit; there is no per-instance pattern.
+  recommended_fix:
+    description: >-
+      Restore the v1 wire name with [JsonPropertyName("customerId")] (keep the C#
+      property CustomerRef), restore the golden sample and contract tests, and add a
+      test that pins the v1 wire names.
+    files:
+      - src/Shared.Contracts/OrderPlaced.cs
+      - src/Shared.Contracts/ContractSerializer.cs
+      - contracts/order-placed.v1.sample.json
+fix:
+  read_file: src/Shared.Contracts/OrderPlaced.cs
+  patch_file: INC-002.fix.patch

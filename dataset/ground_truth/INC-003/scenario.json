@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-003",
+  "failure_category": "configuration_error",
+  "timeline": {
+    "culprit_committed_at": "2026-01-18T13:20:45Z",
+    "onset_at": "2026-01-18T14:02:11Z",
+    "alert_at": "2026-01-18T14:20:00Z",
+    "window_minutes": 30
+  },
+  "incident": {
+    "source_format": "ticket_markdown",
+    "service": "FulfilmentWorker",
+    "severity": "Sev2",
+    "title": "Payments failing for all new orders",
+    "description": "Support ticket: since about 14:00 UTC no order has been charged. Customers see 'payment pending' indefinitely and the orders dead-letter queue is growing. The payment provider status page shows no outage."
+  },
+  "reproduction": {
+    "how": "Run FulfilmentWorker with appsettings.json overlaid by appsettings.Production.json (PaymentGateway:TimeoutMs = 50) against the payment stub at its typical 120 ms latency. Every charge is cancelled by HttpClient.Timeout; deliveries are abandoned until MaxDeliveryCount, then dead-lettered.",
+    "harness_test_project": "tests/FulfilmentWorker.Tests",
+    "environment": "Production",
+    "worker_settings": {"PaymentGateway:TimeoutMs": "50", "PaymentGateway:StubLatencyMs": "120"},
+    "max_delivery_count": 10,
+    "failing_request": {"customerId": "cust-0042", "items": [{"sku": "SKU-MUG-BLUE", "quantity": 1}], "couponCode": null}
+  },
+  "traffic": {"failing_requests": 27, "healthy_requests": 0},
+  "symptoms": {
+    "logs": [
+      {
+        "service": "FulfilmentWorker",
+        "component": "SampleShop.FulfilmentWorker.Consumers.OrderConsumer",
+        "level": "Error",
+        "message": "Fulfilment of order {order_id} failed on delivery {delivery_count}",
+        "exception_type": "System.Threading.Tasks.TaskCanceledException",
+        "exception_message": "The request was canceled due to the configured HttpClient.Timeout of 0.05 seconds elapsing.",
+        "stack": [
+          "at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)",
+          "at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)",
+          "at SampleShop.FulfilmentWorker.Dependencies.PaymentGatewayClient.ChargeAsync(OrderPlaced order, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs:line 20",
+          "at SampleShop.FulfilmentWorker.Consumers.OrderConsumer.HandleAsync(BusMessage message, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Consumers/OrderConsumer.cs:line 41"
+        ],
+        "per": "delivery"
+      }
+    ],
+    "spans": [
+      {"service": "FulfilmentWorker", "operation": "orders process", "kind": "consumer", "status": "ERROR", "status_description": "TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 0.05 seconds elapsing.", "attributes": {"messaging.destination.name": "orders", "exception.type": "System.Threading.Tasks.TaskCanceledException"}, "per": "delivery"},
+      {"service": "FulfilmentWorker", "operation": "POST", "kind": "client", "parent": "orders process", "status": "ERROR", "status_description": "Timeout", "duration_ms": 50, "attributes": {"http.request.method": "POST", "url.full": "http://payments.sampleshop.invalid/charges", "server.address": "payments.sampleshop.invalid", "error.type": "System.Threading.Tasks.TaskCanceledException"}, "per": "delivery"},
+      {"service": "FulfilmentWorker", "operation": "POST", "kind": "client", "parent": "orders process", "status": "UNSET", "duration_ms": 35, "attributes": {"http.request.method": "POST", "url.full": "http://inventory.sampleshop.invalid/reservations", "http.response.status_code": "200"}, "per": "delivery"}
+    ],
+    "dlq": {
+      "entity": "orders",
+      "dead_letter_reason": "MaxDeliveryCountExceeded",
+      "dead_letter_error_description": "Message could not be consumed after 10 delivery attempts.",
+      "delivery_count": 10,
+      "application_properties": ["traceparent", "Diagnostic-Id", "correlationId", "messageType", "contractVersion"],
+      "body_template": {"orderId": "{order_id}", "customerId": "{customer_id}", "items": [{"sku": "SKU-MUG-BLUE", "quantity": 1}], "couponCode": null, "totalAmount": 12.50, "currency": "EUR", "placedAt": "{placed_at}"},
+      "per": "failing_request"
+    }
+  },
+  "sensitive_data_templates": [
+    {"service": "FulfilmentWorker", "component": "System.Net.Http.HttpClient.PaymentGatewayClient.LogicalHandler", "level": "Warning", "message": "Request headers: Authorization: Bearer {BEARER_TOKEN}; X-Api-Key: {API_KEY}"}
+  ],
+  "noise_commits": [
+    {"subject": "chore(worker): log queue name on startup", "files": ["src/FulfilmentWorker/OrderQueueWorker.cs"]},
+    {"subject": "test(contracts): lower-case currency rejected", "files": ["tests/Shared.Tests/OrderPlacedContractTests.cs"]}
+  ],
+  "notes": "The client span targets /charges on payments.sampleshop.invalid; the rca-triage INC-003 example cites 'POST PaymentGateway /payments' and a server-side stub span, which this sample app does not emit."
+}

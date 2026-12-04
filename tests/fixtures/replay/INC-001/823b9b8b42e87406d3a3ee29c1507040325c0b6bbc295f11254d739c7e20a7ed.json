@@ -1,0 +1,10 @@
+{
+  "conversation_key": "db389f6440953201cdd9c2fe67565f50a65f5005176416801c42376d6420787c",
+  "prompt_hash": "823b9b8b42e87406d3a3ee29c1507040325c0b6bbc295f11254d739c7e20a7ed",
+  "response": {
+    "content": "{\"tool\": \"submit_findings\", \"arguments\": {\"category\": \"dead_letter\", \"findings\": {\"category\": \"dead_letter\", \"findings\": [], \"empty_reason\": \"no dead-lettered messages in scope\"}}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

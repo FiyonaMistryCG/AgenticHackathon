@@ -1,0 +1,29 @@
+diff --git a/src/OrderService/Pricing/DiscountCalculator.cs b/src/OrderService/Pricing/DiscountCalculator.cs
+index 6725753..3de4bc7 100644
+--- a/src/OrderService/Pricing/DiscountCalculator.cs
++++ b/src/OrderService/Pricing/DiscountCalculator.cs
+@@ -21,7 +21,7 @@ public sealed class DiscountCalculator
+     /// <summary>Returns the discount amount (never more than the subtotal), rounded to 2 decimals.</summary>
+     public decimal CalculateDiscount(decimal subtotal, string? couponCode)
+     {
+-        if (subtotal >= BulkOrderThreshold && couponCode!.Trim().Length == 0)
++        if (subtotal >= BulkOrderThreshold && string.IsNullOrWhiteSpace(couponCode))
+         {
+             return PercentOf(subtotal, BulkOrderPercentOff);
+         }
+diff --git a/tests/OrderService.Tests/DiscountCalculatorTests.cs b/tests/OrderService.Tests/DiscountCalculatorTests.cs
+index 4795152..b96bf69 100644
+--- a/tests/OrderService.Tests/DiscountCalculatorTests.cs
++++ b/tests/OrderService.Tests/DiscountCalculatorTests.cs
+@@ -31,9 +31,10 @@ public class DiscountCalculatorTests
+     }
+ 
+     [Theory]
++    [InlineData(null, 250.00, 12.50)]
+     [InlineData("", 120.00, 6.00)]
+     [InlineData("   ", 100.00, 5.00)]
+-    public void Large_order_without_coupon_gets_bulk_discount(string coupon, double subtotal, double expected)
++    public void Large_order_without_coupon_gets_bulk_discount(string? coupon, double subtotal, double expected)
+     {
+         Assert.Equal((decimal)expected, _calculator.CalculateDiscount((decimal)subtotal, coupon));
+     }

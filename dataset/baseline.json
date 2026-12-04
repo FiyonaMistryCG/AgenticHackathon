@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "source": "synthetic",
+  "note": "Seeded placeholder Baseline_Measurements (manual triage without the kit), drawn from per-category effort ranges. Replace with recorded manual measurements before quoting reductions as evidence.",
+  "units": "seconds",
+  "incidents": {
+    "INC-001": {
+      "failure_category": "code_defect",
+      "triage_time_s": 2408,
+      "time_to_fix_s": 8523
+    },
+    "INC-002": {
+      "failure_category": "message_contract_mismatch",
+      "triage_time_s": 4309,
+      "time_to_fix_s": 10234
+    },
+    "INC-003": {
+      "failure_category": "configuration_error",
+      "triage_time_s": 7237,
+      "time_to_fix_s": 9520
+    },
+    "INC-004": {
+      "failure_category": "dependency_failure",
+      "triage_time_s": 5037,
+      "time_to_fix_s": 14550
+    },
+    "INC-005": {
+      "failure_category": "resource_exhaustion",
+      "triage_time_s": 7958,
+      "time_to_fix_s": 18133
+    }
+  }
+}

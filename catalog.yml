@@ -1,0 +1,63 @@
+# Capgemini catalog metadata for the Incident-to-Fix Kit.
+#
+# Kept out of apm.yml so the APM manifest stays minimal, and out of .apm/ so it is not
+# packed. Read by `i2f package validate` and `i2f verify-install`: the artifact list
+# below is their single source of truth. The Capgemini publish page
+# (artifacts.engine.capgemini.com/help/publish) could not be verified during design
+# (assumptions A1/A2), so adjust this file once the publish guidelines are reviewed.
+#
+# Skill folders (scripts/, references/, assets/) and hook scripts/ subpackages are
+# support files deployed with their primitive; only SKILL.md and top-level hook
+# scripts are listed.
+
+capability: "ER&D Software Engineering"
+industry:
+  applicability: Transversal
+  optional:
+    - "Life Sciences (regulated domain, PHI masking)"
+owner:
+  team: "Incident-to-Fix"                  
+  contact: "deep.b.patel@capgemini.com, harsh-champakkumar.shah@capgemini.com, fiyona.mistry@capgemini.com"      
+artifacts:
+  agents:
+    - .apm/agents/i2f-orchestrator.agent.md
+    - .apm/agents/i2f-log-trace-analyst.agent.md
+    - .apm/agents/i2f-dlq-inspector.agent.md
+    - .apm/agents/i2f-change-correlator.agent.md
+    - .apm/agents/i2f-fix-drafter.agent.md
+  skills:
+    - .apm/skills/rca-triage/SKILL.md
+    - .apm/skills/otel-log-trace-analysis/SKILL.md
+    - .apm/skills/servicebus-dlq-inspection/SKILL.md
+    - .apm/skills/change-correlation/SKILL.md
+    - .apm/skills/sensitive-data-masking/SKILL.md
+    - .apm/skills/dotnet-fix-verification/SKILL.md
+  prompts:
+    - .apm/prompts/i2f-triage.prompt.md
+    - .apm/prompts/i2f-analyze-telemetry.prompt.md
+    - .apm/prompts/i2f-inspect-dlq.prompt.md
+    - .apm/prompts/i2f-correlate-changes.prompt.md
+    - .apm/prompts/i2f-draft-fix.prompt.md
+    - .apm/prompts/i2f-approve.prompt.md
+    - .apm/prompts/i2f-verify-audit.prompt.md
+  instructions:
+    - .apm/instructions/i2f-untrusted-data.instructions.md
+  hooks:
+    - .apm/hooks/i2f-masking.json
+    - .apm/hooks/i2f-approval-gate.json
+    - .apm/hooks/i2f-audit-log.json
+    - .apm/hooks/scripts/i2f_mask_hook.py
+    - .apm/hooks/scripts/i2f_approval_gate.py
+    - .apm/hooks/scripts/i2f_audit_log.py
+    - .apm/hooks/scripts/_i2f_hook_common.py
+  mcp-servers:
+    - i2f-tools
+runtime-dependencies:
+  - "python>=3.11"
+  - "uv"
+  - "dotnet-sdk 8.0"
+  - "git"
+environment:
+  # Environment variables referenced by the MCP server registration in apm.yml.
+  I2F_HOME: "Absolute path to the installed incident-to-fix checkout (Python project root)."
+  I2F_CONFIG: "Path to i2f.config.yaml (defaults to mock adapters when unset)."

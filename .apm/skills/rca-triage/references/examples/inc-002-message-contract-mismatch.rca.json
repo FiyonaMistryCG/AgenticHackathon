@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_20260115T101500Z_7f3a9b2c",
+  "incident_id": "INC-002",
+  "ai_generated": true,
+  "model_id": "azure-openai/gpt-4o-2024-08-06",
+  "validity": "valid",
+  "summary": "Order fulfilment stopped for new orders from 09:58 UTC: FulfilmentWorker cannot deserialise OrderPlaced messages and they are dead-lettered after 10 deliveries. The producer renamed customerId to customerRef in the shared contract. Recommend restoring the field name and adding a contract round-trip test.",
+  "failure_category": "message_contract_mismatch",
+  "root_cause": {
+    "statement": "Commit 9c1e2b4 renamed the OrderPlaced property customerId to customerRef in Shared.Contracts and the producer now serialises customerRef. The FulfilmentWorker OrderConsumer still requires customerId, so deserialisation throws JsonException on every new message and the broker dead-letters it after MaxDeliveryCount.",
+    "evidence_ids": ["E1", "E2", "E4"]
+  },
+  "affected_components": ["Shared.Contracts", "FulfilmentWorker/OrderConsumer"],
+  "timeline": [
+    { "ts": "2026-01-15T09:41:10Z", "event": "Commit 9c1e2b4 renaming customerId to customerRef deployed with OrderService", "evidence_ids": ["E4"] },
+    { "ts": "2026-01-15T09:58:02Z", "event": "First JsonException in OrderConsumer for an OrderPlaced message", "evidence_ids": ["E2", "E3"] },
+    { "ts": "2026-01-15T09:58:40Z", "event": "First OrderPlaced message dead-lettered with MaxDeliveryCountExceeded", "evidence_ids": ["E1"] }
+  ],
+  "evidence": [
+    { "id": "E1", "source_type": "dlq_message", "source_id": "msg-0042", "excerpt": "DeadLetterReason=MaxDeliveryCountExceeded; DeliveryCount=10; body: {\"orderId\":\"ord-1007\",\"customerRef\":\"<PERSON_NAME_1>\",...}" },
+    { "id": "E2", "source_type": "log", "source_id": "log-0007", "excerpt": "System.Text.Json.JsonException: JSON deserialization for type 'OrderPlaced' was missing required properties, including: 'customerId'." },
+    { "id": "E3", "source_type": "span", "source_id": "4bf92f3577b34da6a3ce929d0e0e4736:00f067aa0ba902b7", "excerpt": "FulfilmentWorker 'OrderPlaced process' status=ERROR: deserialisation failed" },
+    { "id": "E4", "source_type": "commit", "source_id": "9c1e2b4", "excerpt": "src/Shared.Contracts/OrderPlaced.cs: -    public required string CustomerId { get; init; } +    public required string CustomerRef { get; init; }" },
+    { "id": "E5", "source_type": "log", "source_id": "log-0011", "excerpt": "MessagePump: subscription 'payments' processed 412 messages, 0 failures" }
+  ],
+  "alternative_hypotheses": [
+    { "hypothesis": "Service Bus broker or namespace outage causing delivery failures (dependency_failure).", "rejected_because": "Other subscriptions on the same namespace processed messages without failures during the window (E5), and every dead-letter carries a deserialisation error rather than a broker error (E1)." },
+    { "hypothesis": "Bug in OrderConsumer handling logic introduced in the consumer itself (code_defect).", "rejected_because": "No commit in the look-back window touches FulfilmentWorker/Consumers; the exception is raised during deserialisation before handler code runs (E2, E3)." }
+  ],
+  "confidence": 0.9,
+  "suspected_commits": [
+    { "commit_id": "9c1e2b4", "rank": 1, "rationale": "Changes the OrderPlaced contract type named in the consumer exception and DLQ bodies; the renamed property is exactly the missing required property.", "matched_terms": ["OrderPlaced.cs", "OrderPlaced", "Shared.Contracts"] }
+  ],
+  "recommended_fix": {
+    "description": "Restore the serialised name customerId on OrderPlaced (keep the C# property name if desired via JsonPropertyName) and add a contract test that round-trips the v1 sample message through ContractSerializer.",
+    "files": ["src/Shared.Contracts/OrderPlaced.cs", "tests/Shared.Tests/OrderPlacedContractTests.cs"]
+  },
+  "unavailable_evidence_categories": [],
+  "recommendation": "draft_fix"
+}

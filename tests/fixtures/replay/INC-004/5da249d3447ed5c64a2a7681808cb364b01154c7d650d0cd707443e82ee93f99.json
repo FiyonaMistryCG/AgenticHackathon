@@ -1,0 +1,10 @@
+{
+  "conversation_key": "5da249d3447ed5c64a2a7681808cb364b01154c7d650d0cd707443e82ee93f99",
+  "prompt_hash": "5da249d3447ed5c64a2a7681808cb364b01154c7d650d0cd707443e82ee93f99",
+  "response": {
+    "content": "{\"tool\": \"read_source_file\", \"arguments\": {\"path\": \"src/FulfilmentWorker/FulfilmentWorkerSetup.cs\"}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 0
+}

@@ -1,0 +1,25 @@
+# Example rca-triage playbook extension.
+# Copy to i2f.playbook.yaml and set `playbook.extension: ./i2f.playbook.yaml` in i2f.config.yaml.
+# Validated against playbook-extension.schema.json.
+version: 1
+
+steps:
+  # Inserted directly after the base "evidence_collection" step.
+  - id: feature_flag_review
+    after: evidence_collection
+    title: Feature flag review
+    instructions: >
+      Check whether any feature flag affecting the scoped services changed state
+      inside the investigation window, and record flag changes as evidence.
+  # No anchor: appended after the last step.
+  - id: regulatory_impact_note
+    title: Regulatory impact note
+    instructions: >
+      State whether the incident affected PHI-bearing flows. Use Mask_Tokens only,
+      never original values.
+
+categories:
+  - id: feature_flag_misconfiguration
+    description: A feature flag was enabled or disabled incorrectly for the affected environment.
+  - id: data_quality
+    description: Upstream data violated an assumption the code relies on, without a contract change.

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-002",
+  "title": "OrderPlaced messages dead-lettered after customerId was renamed to customerRef",
+  "failure_category": "message_contract_mismatch",
+  "service": "FulfilmentWorker",
+  "root_cause": "The culprit commit renamed the OrderPlaced v1 wire field customerId to customerRef in Shared.Contracts (and updated the golden sample and tests to match) without bumping the contract version. OrderService was deployed with the new contract while FulfilmentWorker still runs the published v1 contract, whose strict deserialiser rejects the unknown customerRef member and the missing customerId, so every new OrderPlaced message is dead-lettered with DeserializationFailed.",
+  "affected_components": ["Shared.Contracts", "FulfilmentWorker/OrderConsumer"],
+  "culprit": {
+    "commit_id": "0058e06394bc253b744902f11fd3ea9eb363aa66",
+    "subject": "refactor(contracts): rename customerId to customerRef to align with CRM naming",
+    "author_alias": "dev-birch",
+    "patch": "culprit.patch",
+    "changed_files": [
+      "contracts/order-placed.v1.sample.json",
+      "src/OrderService/Orders/OrderPlacementService.cs",
+      "src/Shared.Contracts/ContractSerializer.cs",
+      "src/Shared.Contracts/OrderPlaced.cs",
+      "tests/FulfilmentWorker.Tests/OrderFlowTests.cs",
+      "tests/Shared.Tests/OrderPlacedContractTests.cs"
+    ],
+    "changed_symbols": [
+      "SampleShop.Contracts.OrderPlaced.CustomerRef",
+      "SampleShop.Contracts.ContractSerializer.Validate",
+      "SampleShop.OrderService.Orders.OrderPlacementService.PlaceOrderAsync"
+    ]
+  },
+  "reference_fix": {
+    "patch": "reference.patch",
+    "summary": "Restore the v1 wire name with [JsonPropertyName(\"customerId\")] (keeping the C# property CustomerRef), restore the golden sample and contract tests, and add a test that pins the v1 wire names.",
+    "code_files": [
+      "contracts/order-placed.v1.sample.json",
+      "src/Shared.Contracts/ContractSerializer.cs",
+      "src/Shared.Contracts/OrderPlaced.cs"
+    ],
+    "test_files": [
+      "tests/FulfilmentWorker.Tests/OrderFlowTests.cs",
+      "tests/Shared.Tests/OrderPlacedContractTests.cs"
+    ],
+    "repro_filter": "FullyQualifiedName~OrderFlowTests|FullyQualifiedName~OrderPlacedContractTests"
+  },
+  "acceptance_tests": {
+    "dir": "acceptance-tests",
+    "target_dir": "tests",
+    "files": ["Shared.Tests/Inc002AcceptanceTests.cs"],
+    "filter": "FullyQualifiedName~Inc002AcceptanceTests"
+  },
+  "scenario": "scenario.json"
+}

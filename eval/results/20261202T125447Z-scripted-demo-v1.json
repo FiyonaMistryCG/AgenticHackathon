@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0",
+  "started_at": "2026-12-02T12:54:47.096561Z",
+  "finished_at": "2026-12-02T13:09:15.032873Z",
+  "kit_version": "0.1.0",
+  "model_id": "scripted-demo-v1",
+  "model_provider": "replay",
+  "model_label": "scripted demo fixture (authored by the kit developers; not Foundation_Model output)",
+  "approval_mode": "automated",
+  "baseline_source": "synthetic",
+  "baseline_note": "Seeded placeholder Baseline_Measurements (manual triage without the kit), drawn from per-category effort ranges. Replace with recorded manual measurements before quoting reductions as evidence.",
+  "reductions_are_measured": false,
+  "caveats": [
+    "Baseline_Measurements have source 'synthetic', not 'manual': the percentage reductions are illustrative only and are not measured evidence.",
+    "Model responses were replayed from scripted demo fixtures (scripted-demo-v1); they are not Foundation_Model output, so accuracy reflects the pipeline, not a model.",
+    "Automated-approval runs: the gate received a scripted approve decision (approver eval-harness).",
+    "Times are wall-clock durations of offline runs (mock adapters), including dotnet restore/build/test during fix verification."
+  ],
+  "incidents": [
+    {
+      "incident_id": "INC-001",
+      "run_id": "run_20261202T125448Z_347f2f5e",
+      "state": "CLOSED_PUBLISHED",
+      "status": "published",
+      "exit_code": 0,
+      "message": "draft PR opened: <workspace>/runs/run_20261202T125448Z_347f2f5e/pr/description.md (branch i2f/run_20261202T125448Z_347f2f5e)",
+      "classification": null,
+      "recommendation": "draft_fix",
+      "audit_intact": true,
+      "timings": {
+        "triage_time_s": 274.80828,
+        "time_to_rca_s": 11.047217,
+        "mttr_proxy_s": 274.410812,
+        "time_to_draft_pr_s": 275.018634,
+        "approval_wait_s": 0.139565,
+        "total_run_s": 275.190024
+      },
+      "root_cause": {
+        "expected_category": "code_defect",
+        "predicted_category": "code_defect",
+        "category_match": true,
+        "expected_culprit": "33e909c0903baca9b905dbd0057ff098d72f1335",
+        "predicted_top_commit": "f2688dd6f484ca7b65089eb4b400447f5b913067",
+        "commit_match": false
+      },
+      "root_cause_correct": false,
+      "draft_fix_presented": true,
+      "draft_fix_verification": "verified",
+      "draft_fix_revisions": 0,
+      "first_fix": {
+        "ran": true,
+        "passed": true,
+        "base_commit": "8fe85412f7ade1c070d13ff6ebaf9dd16a8b0828",
+        "filter": "FullyQualifiedName~Inc001AcceptanceTests",
+        "failed_step": null,
+        "reason": null,
+        "steps": [
+          {
+            "step": "clone",
+            "command": "git clone --quiet --no-checkout --config core.autocrlf=false \"<workspace>\\dataset\\repo.bundle\" \"<workspace>\\.i2f-eval-work\\INC-001-run_20261202T125448Z_347f2f5e\\repo\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 2.6112856999970973
+          },
+          {
+            "step": "checkout",
+            "command": "git checkout --quiet --detach 8fe85412f7ade1c070d13ff6ebaf9dd16a8b0828",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 1.6323640000191517
+          },
+          {
+            "step": "apply_fix",
+            "command": "git apply --whitespace=nowarn \"<workspace>\\.i2f-eval-work\\INC-001-run_20261202T125448Z_347f2f5e\\draft-fix.patch\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 1.100410599989118
+          },
+          {
+            "step": "restore",
+            "command": "dotnet restore --locked-mode --source ~\\.nuget\\packages",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 32.757502399996156
+          },
+          {
+            "step": "build",
+            "command": "dotnet build --no-restore",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 92.40385630002129
+          },
+          {
+            "step": "acceptance_tests",
+            "command": "dotnet test --no-restore --no-build --filter FullyQualifiedName~Inc001AcceptanceTests",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 17.14040569998906
+          }
+        ],
+        "output_tail": null
+      },
+      "first_fix_passed": true,
+      "masking": {
+        "labelled": 12,
+        "detected": 12,
+        "true_positives": 12,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "per_category": {
+          "EMAIL": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "PERSON_NAME": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "PHONE": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "POSTAL_ADDRESS": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "source": "synthetic",
+        "baseline_triage_time_s": 2408.0,
+        "baseline_time_to_fix_s": 8523.0,
+        "triage_reduction_pct": 88.58769601328903,
+        "mttr_reduction_pct": 96.78034950134929
+      }
+    },
+    {
+      "incident_id": "INC-002",
+      "run_id": "run_20261202T130201Z_fa046595",
+      "state": "CLOSED_PUBLISHED",
+      "status": "published",
+      "exit_code": 0,
+      "message": "draft PR opened: <workspace>/runs/run_20261202T130201Z_fa046595/pr/description.md (branch i2f/run_20261202T130201Z_fa046595)",
+      "classification": null,
+      "recommendation": "draft_fix",
+      "audit_intact": true,
+      "timings": {
+        "triage_time_s": 134.183652,
+        "time_to_rca_s": 21.194138,
+        "mttr_proxy_s": 134.006506,
+        "time_to_draft_pr_s": 134.230548,
+        "approval_wait_s": 0.05647,
+        "total_run_s": 134.293672
+      },
+      "root_cause": {
+        "expected_category": "message_contract_mismatch",
+        "predicted_category": "message_contract_mismatch",
+        "category_match": true,
+        "expected_culprit": "0058e06394bc253b744902f11fd3ea9eb363aa66",
+        "predicted_top_commit": "0058e06394bc253b744902f11fd3ea9eb363aa66",
+        "commit_match": true
+      },
+      "root_cause_correct": true,
+      "draft_fix_presented": true,
+      "draft_fix_verification": "verified",
+      "draft_fix_revisions": 0,
+      "first_fix": {
+        "ran": true,
+        "passed": true,
+        "base_commit": "4385f20e9881a2f5dc16a9fca251b5c841a48023",
+        "filter": "FullyQualifiedName~Inc002AcceptanceTests",
+        "failed_step": null,
+        "reason": null,
+        "steps": [
+          {
+            "step": "clone",
+            "command": "git clone --quiet --no-checkout --config core.autocrlf=false \"<workspace>\\dataset\\repo.bundle\" \"<workspace>\\.i2f-eval-work\\INC-002-run_20261202T130201Z_fa046595\\repo\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 1.2035827999934554
+          },
+          {
+            "step": "checkout",
+            "command": "git checkout --quiet --detach 4385f20e9881a2f5dc16a9fca251b5c841a48023",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.641378700005589
+          },
+          {
+            "step": "apply_fix",
+            "command": "git apply --whitespace=nowarn \"<workspace>\\.i2f-eval-work\\INC-002-run_20261202T130201Z_fa046595\\draft-fix.patch\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.40840499999467283
+          },
+          {
+            "step": "restore",
+            "command": "dotnet restore --locked-mode --source ~\\.nuget\\packages",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 9.174644400016405
+          },
+          {
+            "step": "build",
+            "command": "dotnet build --no-restore",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 29.36021179999807
+          },
+          {
+            "step": "acceptance_tests",
+            "command": "dotnet test --no-restore --no-build --filter FullyQualifiedName~Inc002AcceptanceTests",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 7.249855000001844
+          }
+        ],
+        "output_tail": null
+      },
+      "first_fix_passed": true,
+      "masking": {
+        "labelled": 40,
+        "detected": 40,
+        "true_positives": 40,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "per_category": {
+          "DATE_OF_BIRTH": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "NATIONAL_ID": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "PERSON_NAME": {
+            "labelled": 34,
+            "detected": 34,
+            "true_positives": 34,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "source": "synthetic",
+        "baseline_triage_time_s": 4309.0,
+        "baseline_time_to_fix_s": 10234.0,
+        "triage_reduction_pct": 96.88596769552102,
+        "mttr_reduction_pct": 98.6905754739105
+      }
+    },
+    {
+      "incident_id": "INC-003",
+      "run_id": "run_20261202T130506Z_c24cd918",
+      "state": "CLOSED_PUBLISHED",
+      "status": "nothing_to_publish",
+      "exit_code": 0,
+      "message": "approved; nothing to publish (no Draft_Fix)",
+      "classification": null,
+      "recommendation": "manual_investigation",
+      "audit_intact": true,
+      "timings": {
+        "triage_time_s": 4.366033,
+        "time_to_rca_s": 4.337989,
+        "mttr_proxy_s": null,
+        "time_to_draft_pr_s": null,
+        "approval_wait_s": 0.035005,
+        "total_run_s": 4.407105
+      },
+      "root_cause": {
+        "expected_category": "configuration_error",
+        "predicted_category": "configuration_error",
+        "category_match": true,
+        "expected_culprit": "ee14eeeaa4a40987fbe6aa140bdfea40cad50a7d",
+        "predicted_top_commit": "ee14eeeaa4a40987fbe6aa140bdfea40cad50a7d",
+        "commit_match": true
+      },
+      "root_cause_correct": true,
+      "draft_fix_presented": false,
+      "draft_fix_verification": null,
+      "draft_fix_revisions": null,
+      "first_fix": {
+        "ran": false,
+        "passed": false,
+        "base_commit": null,
+        "filter": null,
+        "failed_step": null,
+        "reason": "no Draft_Fix was presented at the gate",
+        "steps": [],
+        "output_tail": null
+      },
+      "first_fix_passed": false,
+      "masking": {
+        "labelled": 6,
+        "detected": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "per_category": {
+          "API_KEY": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "BEARER_TOKEN": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "source": "synthetic",
+        "baseline_triage_time_s": 7237.0,
+        "baseline_time_to_fix_s": 9520.0,
+        "triage_reduction_pct": 99.93967067845793,
+        "mttr_reduction_pct": null
+      }
+    },
+    {
+      "incident_id": "INC-004",
+      "run_id": "run_20261202T130511Z_8daf5982",
+      "state": "CLOSED_PUBLISHED",
+      "status": "published",
+      "exit_code": 0,
+      "message": "draft PR opened: <workspace>/runs/run_20261202T130511Z_8daf5982/pr/description.md (branch i2f/run_20261202T130511Z_8daf5982)",
+      "classification": null,
+      "recommendation": "draft_fix",
+      "audit_intact": true,
+      "timings": {
+        "triage_time_s": 67.162677,
+        "time_to_rca_s": 3.293221,
+        "mttr_proxy_s": 67.019212,
+        "time_to_draft_pr_s": 67.21325,
+        "approval_wait_s": 0.047875,
+        "total_run_s": 67.268318
+      },
+      "root_cause": {
+        "expected_category": "dependency_failure",
+        "predicted_category": "dependency_failure",
+        "category_match": true,
+        "expected_culprit": "08900b2afb88ce5ea74918830cdf5c7ef50a05d5",
+        "predicted_top_commit": "a271cc093103a93b19b889babe429e3aa92e01d8",
+        "commit_match": false
+      },
+      "root_cause_correct": false,
+      "draft_fix_presented": true,
+      "draft_fix_verification": "verified",
+      "draft_fix_revisions": 0,
+      "first_fix": {
+        "ran": true,
+        "passed": true,
+        "base_commit": "a271cc093103a93b19b889babe429e3aa92e01d8",
+        "filter": "FullyQualifiedName~Inc004AcceptanceTests",
+        "failed_step": null,
+        "reason": null,
+        "steps": [
+          {
+            "step": "clone",
+            "command": "git clone --quiet --no-checkout --config core.autocrlf=false \"<workspace>\\dataset\\repo.bundle\" \"<workspace>\\.i2f-eval-work\\INC-004-run_20261202T130511Z_8daf5982\\repo\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.9204811000090558
+          },
+          {
+            "step": "checkout",
+            "command": "git checkout --quiet --detach a271cc093103a93b19b889babe429e3aa92e01d8",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.5269720999931451
+          },
+          {
+            "step": "apply_fix",
+            "command": "git apply --whitespace=nowarn \"<workspace>\\.i2f-eval-work\\INC-004-run_20261202T130511Z_8daf5982\\draft-fix.patch\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.4685352999949828
+          },
+          {
+            "step": "restore",
+            "command": "dotnet restore --locked-mode --source ~\\.nuget\\packages",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 6.936571600002935
+          },
+          {
+            "step": "build",
+            "command": "dotnet build --no-restore",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 31.661453500011703
+          },
+          {
+            "step": "acceptance_tests",
+            "command": "dotnet test --no-restore --no-build --filter FullyQualifiedName~Inc004AcceptanceTests",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 12.82671950000804
+          }
+        ],
+        "output_tail": null
+      },
+      "first_fix_passed": true,
+      "masking": {
+        "labelled": 6,
+        "detected": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "per_category": {
+          "CONNECTION_STRING": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "IP_ADDRESS": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "source": "synthetic",
+        "baseline_triage_time_s": 5037.0,
+        "baseline_time_to_fix_s": 14550.0,
+        "triage_reduction_pct": 98.66661351995235,
+        "mttr_reduction_pct": 99.53938685910654
+      }
+    },
+    {
+      "incident_id": "INC-005",
+      "run_id": "run_20261202T130715Z_8d19a0ff",
+      "state": "CLOSED_PUBLISHED",
+      "status": "published",
+      "exit_code": 0,
+      "message": "draft PR opened: <workspace>/runs/run_20261202T130715Z_8d19a0ff/pr/description.md (branch i2f/run_20261202T130715Z_8d19a0ff)",
+      "classification": null,
+      "recommendation": "draft_fix",
+      "audit_intact": true,
+      "timings": {
+        "triage_time_s": 66.266176,
+        "time_to_rca_s": 4.89049,
+        "mttr_proxy_s": 66.031728,
+        "time_to_draft_pr_s": 66.332144,
+        "approval_wait_s": 0.081271,
+        "total_run_s": 66.423853
+      },
+      "root_cause": {
+        "expected_category": "resource_exhaustion",
+        "predicted_category": "resource_exhaustion",
+        "category_match": true,
+        "expected_culprit": "b77dbc5926967cda980af36ecda0c17d789ab45d",
+        "predicted_top_commit": "b77dbc5926967cda980af36ecda0c17d789ab45d",
+        "commit_match": true
+      },
+      "root_cause_correct": true,
+      "draft_fix_presented": true,
+      "draft_fix_verification": "verified",
+      "draft_fix_revisions": 0,
+      "first_fix": {
+        "ran": true,
+        "passed": true,
+        "base_commit": "77ba6e2dca5d9a66bfca261e437893e05d7100c5",
+        "filter": "FullyQualifiedName~Inc005AcceptanceTests",
+        "failed_step": null,
+        "reason": null,
+        "steps": [
+          {
+            "step": "clone",
+            "command": "git clone --quiet --no-checkout --config core.autocrlf=false \"<workspace>\\dataset\\repo.bundle\" \"<workspace>\\.i2f-eval-work\\INC-005-run_20261202T130715Z_8d19a0ff\\repo\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 1.0467652000079397
+          },
+          {
+            "step": "checkout",
+            "command": "git checkout --quiet --detach 77ba6e2dca5d9a66bfca261e437893e05d7100c5",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.7699531000107527
+          },
+          {
+            "step": "apply_fix",
+            "command": "git apply --whitespace=nowarn \"<workspace>\\.i2f-eval-work\\INC-005-run_20261202T130715Z_8d19a0ff\\draft-fix.patch\"",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 0.47424160002265126
+          },
+          {
+            "step": "restore",
+            "command": "dotnet restore --locked-mode --source ~\\.nuget\\packages",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 12.153964600001927
+          },
+          {
+            "step": "build",
+            "command": "dotnet build --no-restore",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 29.151255200005835
+          },
+          {
+            "step": "acceptance_tests",
+            "command": "dotnet test --no-restore --no-build --filter FullyQualifiedName~Inc005AcceptanceTests",
+            "exit_code": 0,
+            "succeeded": true,
+            "duration_s": 7.354251699987799
+          }
+        ],
+        "output_tail": null
+      },
+      "first_fix_passed": true,
+      "masking": {
+        "labelled": 9,
+        "detected": 9,
+        "true_positives": 9,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "per_category": {
+          "IP_ADDRESS": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "MRN": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "PASSWORD": {
+            "labelled": 3,
+            "detected": 3,
+            "true_positives": 3,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        }
+      },
+      "baseline": {
+        "source": "synthetic",
+        "baseline_triage_time_s": 7958.0,
+        "baseline_time_to_fix_s": 18133.0,
+        "triage_reduction_pct": 99.16730113093742,
+        "mttr_reduction_pct": 99.63584774720123
+      }
+    }
+  ],
+  "aggregate": {
+    "incidents": 5,
+    "completed_runs": 5,
+    "root_cause_accuracy": 0.6,
+    "first_fix_accuracy": 0.8,
+    "mean_triage_time_s": 109.35736360000001,
+    "mean_time_to_rca_s": 8.952611000000001,
+    "mean_mttr_proxy_s": 135.3670645,
+    "mean_time_to_draft_pr_s": 135.698644,
+    "masking": {
+      "labelled": 73,
+      "detected": 73,
+      "true_positives": 73,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "per_category": {
+        "API_KEY": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "BEARER_TOKEN": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "CONNECTION_STRING": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "DATE_OF_BIRTH": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "EMAIL": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "IP_ADDRESS": {
+          "labelled": 6,
+          "detected": 6,
+          "true_positives": 6,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "MRN": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "NATIONAL_ID": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "PASSWORD": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "PERSON_NAME": {
+          "labelled": 37,
+          "detected": 37,
+          "true_positives": 37,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "PHONE": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "POSTAL_ADDRESS": {
+          "labelled": 3,
+          "detected": 3,
+          "true_positives": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      }
+    },
+    "triage_reduction_pct": 97.97103114030205,
+    "mttr_reduction_pct": 98.94737896967341
+  }
+}

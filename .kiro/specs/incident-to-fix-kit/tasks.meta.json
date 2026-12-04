@@ -1,0 +1,729 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold the repository and Python project": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695031415
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695043087
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695533025
+      }
+    ],
+    "1.2 Implement the configuration loader": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695031649
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695537934
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695724173
+      }
+    ],
+    "1.4 Implement core data models": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695031760
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695538509
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695723901
+      }
+    ],
+    "2.1 Implement detectors, protected patterns, Vault, and Masker": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695031854
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695733563
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696337831
+      }
+    ],
+    "3.1 Implement AuditTrail, canonical JSON, verification, and export": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032027
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696344772
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696709347
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032113
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696713899
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696759362
+      }
+    ],
+    "5.1 Define adapter protocols, errors, and registry": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032192
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696767462
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698567774
+      }
+    ],
+    "5.2 Implement mock adapters over the Synthetic_Dataset": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032265
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698798143
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699091720
+      }
+    ],
+    "6.1 Implement telemetry analyzers": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032345
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696768656
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698568395
+      }
+    ],
+    "6.6 Implement dead-letter analyzers": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032430
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696769766
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698569880
+      }
+    ],
+    "6.9 Implement commit ranking": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032514
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696770659
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698570854
+      }
+    ],
+    "7.1 Create RCA schema assets and the playbook loader": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032613
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696771420
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698571463
+      }
+    ],
+    "7.3 Implement RcaValidator, EvidenceResolver, and canonical serialisation": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032745
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698799552
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699092695
+      }
+    ],
+    "7.6 Implement the Markdown renderer": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032833
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699102562
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699413240
+      }
+    ],
+    "8.1 Implement incident intake and run identifiers": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695032959
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698580475
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698792949
+      }
+    ],
+    "8.5 Implement RunController state machine": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033063
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699419041
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699912883
+      }
+    ],
+    "8.11 Implement ApprovalGate, ExternalWriteGuard, publishing, and ScriptedApprover": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033145
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699917261
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700175891
+      }
+    ],
+    "8.15 Implement ToolPolicy": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033246
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698800161
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699093711
+      }
+    ],
+    "9.1 Implement ModelGateway and providers": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033384
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699103378
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699414286
+      }
+    ],
+    "10. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033463
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700180757
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700264316
+      }
+    ],
+    "11.1 Create the SampleShop solution": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033548
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700273825
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701101990
+      }
+    ],
+    "11.2 Implement seeded incidents and ground truth": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033627
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701430414
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756195481
+      }
+    ],
+    "12.1 Implement `i2f dataset generate --seed 2026`": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033713
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756202532
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795759591263
+      }
+    ],
+    "13.1 Implement FixVerifier and PathScope": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033799
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700274000
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701102396
+      }
+    ],
+    "14.1 Implement the `i2f-tools` MCP server": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695033940
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700274226
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701103458
+      }
+    ],
+    "14.2 Implement the `i2f` CLI and headless runner": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034014
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701431341
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756196444
+      }
+    ],
+    "15.1 Write the five agent definitions": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034097
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700275000
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701104623
+      }
+    ],
+    "15.2 Write the `rca-triage` skill": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034178
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701115340
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701423319
+      }
+    ],
+    "15.3 Write prompts and the untrusted-data instruction": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034262
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701115574
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701424288
+      }
+    ],
+    "15.4 Implement the masking hook": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034348
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700275723
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701105032
+      }
+    ],
+    "15.5 Write the `apm.yml` manifest": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034430
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701432157
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756197357
+      }
+    ],
+    "15.6 Implement package validation, post-install verification, and installer scripts": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034563
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756203435
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795759593178
+      }
+    ],
+    "16.1 Wire a full headless Incident_Run with mock adapters and replay provider": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034647
+      },
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795759599499
+      }
+    ],
+    "17. Checkpoint - Demoable end-to-end slice": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034732
+      }
+    ],
+    "18.1 Implement Azure telemetry and Service Bus adapters": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034813
+      }
+    ],
+    "18.2 Implement GitHub and Azure DevOps adapters": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034896
+      }
+    ],
+    "18.3 Register real adapters in AdapterRegistry and config schema": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695034979
+      }
+    ],
+    "19.1 Implement `i2f eval run` and metrics": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035061
+      }
+    ],
+    "19.2 Implement results reports and README model table": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035198
+      }
+    ],
+    "20.1 Generate demo evidence artefacts": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035265
+      }
+    ],
+    "20.2 Write README.md with all mandatory sections": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035345
+      }
+    ],
+    "21.1 Implement `i2f package scan`": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035429
+      }
+    ],
+    "21.3 Add a CI workflow": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035513
+      }
+    ],
+    "22. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695035594
+      }
+    ],
+    "1. Set up repository, Python core skeleton, configuration, and data models": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795695724288
+      }
+    ],
+    "2. Implement the sensitive-data masking engine": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696338017
+      }
+    ],
+    "3. Implement the hash-chained audit trail": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795696709438
+      }
+    ],
+    "6. Implement deterministic analyzers": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795698570952
+      }
+    ],
+    "5. Implement adapter interfaces and mock adapters": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699091904
+      }
+    ],
+    "7. Implement RCA schema, playbook loading, validation, and rendering": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699413428
+      }
+    ],
+    "9. Implement the model gateway": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795699414430
+      }
+    ],
+    "8. Implement run intake, run controller, approval gate, and tool policy": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795700176089
+      }
+    ],
+    "13. Implement the fix verifier": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795701102532
+      }
+    ],
+    "11. Build the .NET 8 sample application and seeded incidents": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756195604
+      }
+    ],
+    "14. Implement the MCP server, CLI, and headless runner": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795756196542
+      }
+    ],
+    "12. Implement the synthetic dataset generator": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795759591564
+      }
+    ],
+    "15. Build the APM package primitives, manifest, and installer": [
+      {
+        "executionId": "50ae609e-04c3-4190-b36a-33b4016a4361",
+        "chatSessionId": "sess_f368f8e8-2345-40c2-b387-b7761d287dad",
+        "timestamp": 1795759593624
+      }
+    ]
+  }
+}

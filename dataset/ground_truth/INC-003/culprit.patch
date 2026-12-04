@@ -1,0 +1,11 @@
+diff --git a/src/FulfilmentWorker/appsettings.Production.json b/src/FulfilmentWorker/appsettings.Production.json
+index fae4649..9a42d8f 100644
+--- a/src/FulfilmentWorker/appsettings.Production.json
++++ b/src/FulfilmentWorker/appsettings.Production.json
+@@ -1,5 +1,5 @@
+ {
+   "PaymentGateway": {
+-    "TimeoutMs": 5000
++    "TimeoutMs": 50
+   }
+ }

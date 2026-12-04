@@ -1,0 +1,10 @@
+{
+  "conversation_key": "db389f6440953201cdd9c2fe67565f50a65f5005176416801c42376d6420787c",
+  "prompt_hash": "5d93299a17150c8df346ccb2e9e3ff63159cdbcc7c23d17777ab5cec68239ddc",
+  "response": {
+    "content": "{\"tool\": \"validate_message_contract\", \"arguments\": {\"message_id\": \"msg-0042\", \"contract_schema\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"orderId\", \"customerId\", \"items\", \"totalAmount\", \"currency\", \"placedAt\"], \"properties\": {\"orderId\": {\"type\": \"string\"}, \"customerId\": {\"type\": \"string\"}, \"items\": {\"type\": \"array\", \"minItems\": 1}, \"couponCode\": {\"type\": [\"string\", \"null\"]}, \"totalAmount\": {\"type\": \"number\"}, \"currency\": {\"type\": \"string\"}, \"placedAt\": {\"type\": \"string\"}}}}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

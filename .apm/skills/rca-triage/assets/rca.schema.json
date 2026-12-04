@@ -1,0 +1,145 @@
+{
+  "$comment": "JSON Schema Draft 2020-12. Validate with jsonschema.Draft202012Validator (incident_to_fix.rca.schema).",
+  "title": "RCA_Report",
+  "description": "Structured root-cause report produced by the Incident-to-Fix kit for one Incident_Run. Every field is required. failure_category is checked against the merged playbook category set (base + extension) by the RCA validator, so the schema only constrains its shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "incident_id",
+    "ai_generated",
+    "model_id",
+    "validity",
+    "summary",
+    "failure_category",
+    "root_cause",
+    "affected_components",
+    "timeline",
+    "evidence",
+    "alternative_hypotheses",
+    "confidence",
+    "suspected_commits",
+    "recommended_fix",
+    "unavailable_evidence_categories",
+    "recommendation"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[0-9]{8}T[0-9]{6}Z_[0-9a-f]{8}$"
+    },
+    "incident_id": { "type": "string", "minLength": 1 },
+    "ai_generated": { "const": true },
+    "model_id": { "type": "string", "minLength": 1 },
+    "validity": { "enum": ["valid", "invalid"] },
+    "summary": { "type": "string", "minLength": 1 },
+    "failure_category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "root_cause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "evidence_ids"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/evidence_id" }
+        }
+      }
+    },
+    "affected_components": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ts", "event", "evidence_ids"],
+        "properties": {
+          "ts": { "type": "string", "format": "date-time" },
+          "event": { "type": "string", "minLength": 1 },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/evidence_id" }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source_type", "source_id", "excerpt"],
+        "properties": {
+          "id": { "$ref": "#/$defs/evidence_id" },
+          "source_type": { "enum": ["log", "span", "dlq_message", "commit"] },
+          "source_id": { "type": "string", "minLength": 1 },
+          "excerpt": { "type": "string" }
+        }
+      }
+    },
+    "alternative_hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hypothesis", "rejected_because"],
+        "properties": {
+          "hypothesis": { "type": "string", "minLength": 1 },
+          "rejected_because": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "suspected_commits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["commit_id", "rank", "rationale", "matched_terms"],
+        "properties": {
+          "commit_id": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+          "rank": { "type": "integer", "minimum": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "matched_terms": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "recommended_fix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "files"],
+      "properties": {
+        "description": { "type": "string" },
+        "files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "unavailable_evidence_categories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["telemetry", "dead_letter", "change"] }
+    },
+    "recommendation": { "enum": ["draft_fix", "manual_investigation"] }
+  },
+  "$defs": {
+    "evidence_id": { "type": "string", "pattern": "^E[0-9]+$" }
+  }
+}

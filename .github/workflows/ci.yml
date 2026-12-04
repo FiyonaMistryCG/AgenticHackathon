@@ -1,0 +1,130 @@
+# CI for the Incident-to-Fix kit (task 21.3; Req 1.11, 13.7, 14.5).
+#
+# Jobs:
+#   python-tests   uv run pytest with the Hypothesis "ci" profile (tests/conftest.py).
+#                  The .NET SDK and git are installed so `integration` / `requires_dotnet`
+#                  tests run here too.
+#   dotnet-tests   dotnet test for sample-app/SampleShop.sln with locked-mode restore.
+#   package-checks i2f package validate (non-strict) and i2f package scan.
+#
+# No secrets are used. Models run through the offline `replay` provider / mocks.
+# Mirrored for the Capgemini GitLab Assets Platform in .gitlab-ci.yml.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  UV_VERSION: "0.9.5"
+  DOTNET_SDK_VERSION: "8.0.428"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+  UV_PYTHON_PREFERENCE: managed
+
+jobs:
+  python-tests:
+    name: pytest (Hypothesis ci profile, incl. integration)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HYPOTHESIS_PROFILE: ci
+    steps:
+      - name: Disable line-ending conversion
+        run: git config --global core.autocrlf false
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Git identity for integration tests that create commits
+        run: |
+          git config --global user.name "i2f-ci"
+          git config --global user.email "i2f-ci@ci.invalid"
+
+      - name: Install Python and locked dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --locked --python "$PYTHON_VERSION"
+
+      - name: Run pytest
+        run: uv run --locked pytest
+
+  dotnet-tests:
+    name: dotnet test (sample-app)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Disable line-ending conversion
+        run: git config --global core.autocrlf false
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
+
+      - name: Restore (locked mode)
+        run: dotnet restore sample-app/SampleShop.sln --locked-mode
+
+      - name: Test
+        run: dotnet test sample-app/SampleShop.sln --no-restore --configuration Release
+
+  package-checks:
+    name: i2f package validate + scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Disable line-ending conversion
+        run: git config --global core.autocrlf false
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Install Python and locked dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --locked --python "$PYTHON_VERSION"
+
+      # Non-strict: <team-name> placeholders are warnings until the publish step.
+      - name: Validate APM package
+        run: uv run --locked i2f package validate --root .
+
+      - name: Pre-publish privacy and secret scan
+        run: uv run --locked i2f package scan --root .

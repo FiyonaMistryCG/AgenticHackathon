@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Hypothesis: local example DB is ignored; the CI DB under tests/.hypothesis-ci is committed
+.hypothesis/
+
+# Incident run outputs (audit trails, worktrees, draft PR artefacts)
+runs/
+# Evaluation harness working copies (hidden acceptance tests)
+.i2f-eval-work/
+
+# Local masking vault files (never commit token-to-value mappings)
+*.vault
+*.vault.json
+vault/
+.i2f-vault/
+
+# Local env / secrets (the empty template .env.example is published on purpose)
+.env
+.env.*
+!.env.example
+
+# .NET
+sample-app/**/bin/
+sample-app/**/obj/
+# Harness audit trail written by the i2f-audit-log hook (local, hash-chained)
+.i2f/

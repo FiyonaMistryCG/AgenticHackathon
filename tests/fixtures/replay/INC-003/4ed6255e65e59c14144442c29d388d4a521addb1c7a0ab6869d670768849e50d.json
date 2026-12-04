@@ -1,0 +1,10 @@
+{
+  "conversation_key": "db389f6440953201cdd9c2fe67565f50a65f5005176416801c42376d6420787c",
+  "prompt_hash": "4ed6255e65e59c14144442c29d388d4a521addb1c7a0ab6869d670768849e50d",
+  "response": {
+    "content": "{\"tool\": \"submit_findings\", \"arguments\": {\"category\": \"dead_letter\", \"findings\": {\"category\": \"dead_letter\", \"findings\": [{\"category\": \"dead_letter\", \"summary\": \"27 messages dead-lettered on orders with MaxDeliveryCountExceeded (delivery count 10-10): Message could not be consumed after 10 delivery attempts.\", \"evidence\": [{\"id\": \"D1\", \"source_type\": \"dlq_message\", \"source_id\": \"msg-0001\", \"excerpt\": \"MaxDeliveryCountExceeded: Message could not be consumed after 10 delivery attempts.\"}, {\"id\": \"D2\", \"source_type\": \"dlq_message\", \"source_id\": \"msg-0002\", \"excerpt\": \"MaxDeliveryCountExceeded: Message could not be consumed after 10 delivery attempts.\"}], \"data\": {\"dead_letter_reason\": \"MaxDeliveryCountExceeded\", \"dead_letter_error_description\": \"Message could not be consumed after 10 delivery attempts.\", \"count\": 27, \"delivery_count_range\": [10, 10], \"entity\": [\"orders\"]}}]}}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

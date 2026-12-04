@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "description": "Ground truth for the SampleShop seeded incidents. Hidden from adapters and agents (MockDatasetFS denies this directory); read only by the dataset generator and the evaluation harness.",
+  "repository_root": "sample-app",
+  "patch_paths": "repository-relative to sample-app/ (git diff a/ b/ prefixes, LF line endings)",
+  "incidents": ["INC-001", "INC-002", "INC-003", "INC-004", "INC-005"],
+  "per_incident_files": {
+    "truth.json": "category, culprit (commit_id filled in by `i2f dataset generate` once repo.bundle is built), affected components, reference fix and acceptance-test metadata",
+    "culprit.patch": "the defect, applied as the culprit commit; the incident base commit is the culprit commit",
+    "reference.patch": "test part (fails on the base commit) plus code part (build and full suite pass)",
+    "acceptance-tests/": "hidden xUnit files copied into sample-app/tests/<Project>/ by the evaluation harness only",
+    "scenario.json": "incident input template, timeline, reproduction notes, and symptom templates used to synthesise logs, traces, and dead-letter messages"
+  },
+  "history_modes": {
+    "linear": "baseline, then for INC-001..INC-005 in order: culprit commit (incident base), then reference fix commit. Verified.",
+    "independent": "each culprit applied alone on the baseline commit. Verified."
+  },
+  "verification": "For every incident and both history modes: the base commit builds and passes the existing suite; acceptance tests fail on the base; the reference test part fails alone; with the code part, dotnet build and the full dotnet test pass, and the acceptance tests pass."
+}

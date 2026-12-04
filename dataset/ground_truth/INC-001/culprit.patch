@@ -1,0 +1,67 @@
+diff --git a/src/OrderService/Pricing/DiscountCalculator.cs b/src/OrderService/Pricing/DiscountCalculator.cs
+index d3d06ce..6725753 100644
+--- a/src/OrderService/Pricing/DiscountCalculator.cs
++++ b/src/OrderService/Pricing/DiscountCalculator.cs
+@@ -1,8 +1,14 @@
+ namespace SampleShop.OrderService.Pricing;
+ 
+-/// <summary>Applies coupon discounts. Orders without a coupon pay the subtotal.</summary>
++/// <summary>
++/// Applies coupon discounts. Orders without a coupon pay the subtotal, except bulk orders
++/// (subtotal at or above <see cref="BulkOrderThreshold"/>), which get <see cref="BulkOrderPercentOff"/>.
++/// </summary>
+ public sealed class DiscountCalculator
+ {
++    public const decimal BulkOrderThreshold = 100m;
++    public const decimal BulkOrderPercentOff = 5m;
++
+     private static readonly IReadOnlyDictionary<string, decimal> PercentOff = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase)
+     {
+         ["WELCOME10"] = 10m,
+@@ -15,6 +21,11 @@ public sealed class DiscountCalculator
+     /// <summary>Returns the discount amount (never more than the subtotal), rounded to 2 decimals.</summary>
+     public decimal CalculateDiscount(decimal subtotal, string? couponCode)
+     {
++        if (subtotal >= BulkOrderThreshold && couponCode!.Trim().Length == 0)
++        {
++            return PercentOf(subtotal, BulkOrderPercentOff);
++        }
++
+         if (string.IsNullOrWhiteSpace(couponCode))
+         {
+             return 0m;
+@@ -25,6 +36,11 @@ public sealed class DiscountCalculator
+             return 0m;
+         }
+ 
++        return PercentOf(subtotal, percent);
++    }
++
++    private static decimal PercentOf(decimal subtotal, decimal percent)
++    {
+         var discount = Math.Round(subtotal * percent / 100m, 2, MidpointRounding.ToEven);
+         return Math.Min(discount, subtotal);
+     }
+diff --git a/tests/OrderService.Tests/DiscountCalculatorTests.cs b/tests/OrderService.Tests/DiscountCalculatorTests.cs
+index 7017575..4795152 100644
+--- a/tests/OrderService.Tests/DiscountCalculatorTests.cs
++++ b/tests/OrderService.Tests/DiscountCalculatorTests.cs
+@@ -29,4 +29,18 @@ public class DiscountCalculatorTests
+     {
+         Assert.Equal(0m, _calculator.CalculateDiscount(40m, "NOT-A-COUPON"));
+     }
++
++    [Theory]
++    [InlineData("", 120.00, 6.00)]
++    [InlineData("   ", 100.00, 5.00)]
++    public void Large_order_without_coupon_gets_bulk_discount(string coupon, double subtotal, double expected)
++    {
++        Assert.Equal((decimal)expected, _calculator.CalculateDiscount((decimal)subtotal, coupon));
++    }
++
++    [Fact]
++    public void Coupon_replaces_bulk_discount_on_large_orders()
++    {
++        Assert.Equal(15.00m, _calculator.CalculateDiscount(150m, "WELCOME10"));
++    }
+ }

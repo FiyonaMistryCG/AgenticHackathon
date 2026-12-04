@@ -1,0 +1,9 @@
+# Replay fixtures for `i2f run --replay-dir`. Keys: masked prompt hash, then
+# (conversation opening, turn). Regenerate after changing agent definitions.
+final_state: CLOSED_PUBLISHED
+incident_id: INC-001
+kit_version: 0.1.0
+label: scripted demo fixture (authored by the kit developers; not Foundation_Model
+  output)
+model_id: scripted-demo-v1
+provider: scripted_demo

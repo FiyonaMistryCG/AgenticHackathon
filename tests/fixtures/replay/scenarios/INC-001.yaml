@@ -1,0 +1,31 @@
+# SCRIPTED DEMO SCENARIO - authored by the kit developers with knowledge of the seeded
+# defect. Read only by incident_to_fix.model.scripted.ScriptedDemoProvider when
+# recording replay fixtures; never reachable through i2f-tools. Not model output.
+incident_id: INC-001
+rca:
+  failure_category: code_defect
+  summary: >-
+    POST /orders returns HTTP 500 for large baskets without a coupon because
+    DiscountCalculator.CalculateDiscount throws NullReferenceException.
+  statement: >-
+    Commit {top_commit} added a bulk-order discount whose condition dereferences
+    couponCode, which is null for orders without a coupon. CalculateDiscount throws
+    NullReferenceException and OrderPlacementService fails the request before any
+    OrderPlaced message is published.
+  cite: [telemetry, change]
+  affected_components: [OrderService/Pricing]
+  confidence: 0.84
+  alternative_hypotheses:
+    - hypothesis: Catalog price missing for a new SKU.
+      rejected_because: >-
+        The stack trace ends in DiscountCalculator.CalculateDiscount, not in the catalog
+        lookup, and failures depend on the coupon being absent.
+  recommended_fix:
+    description: >-
+      Use string.IsNullOrWhiteSpace(couponCode) in the bulk-order condition and add a
+      test for a large order without a coupon.
+    files:
+      - src/OrderService/Pricing/DiscountCalculator.cs
+fix:
+  read_file: src/OrderService/Pricing/DiscountCalculator.cs
+  patch_file: INC-001.fix.patch

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SampleShop.FulfilmentWorker.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FulfilmentWorker\FulfilmentWorker.csproj" />
+    <ProjectReference Include="..\..\src\OrderService\OrderService.csproj" />
+  </ItemGroup>
+</Project>

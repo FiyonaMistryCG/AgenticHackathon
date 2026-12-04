@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_20260118T143000Z_1c0d4e5f",
+  "incident_id": "INC-003",
+  "ai_generated": true,
+  "model_id": "azure-openai/gpt-4o-2024-08-06",
+  "validity": "valid",
+  "summary": "Payments for new orders time out in FulfilmentWorker from 14:02 UTC. Telemetry shows every PaymentGateway call cancelled after about 50 ms, which points to a timeout setting, but change history was unavailable so no culprit commit could be confirmed. Recommend manual review of the PaymentGateway timeout configuration in production.",
+  "failure_category": "configuration_error",
+  "root_cause": {
+    "statement": "The effective PaymentGateway timeout in production is about 50 ms, far below the gateway's normal latency, so HttpClient cancels every payment call with TaskCanceledException.",
+    "evidence_ids": ["E1", "E2"]
+  },
+  "affected_components": ["FulfilmentWorker/Dependencies"],
+  "timeline": [
+    { "ts": "2026-01-18T14:02:11Z", "event": "First PaymentGateway call cancelled after 50 ms", "evidence_ids": ["E2"] },
+    { "ts": "2026-01-18T14:02:11Z", "event": "First TaskCanceledException logged for an order payment", "evidence_ids": ["E1"] }
+  ],
+  "evidence": [
+    { "id": "E1", "source_type": "log", "source_id": "log-0103", "excerpt": "System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 0.05 seconds elapsing." },
+    { "id": "E2", "source_type": "span", "source_id": "a1b2c3d4e5f60718", "excerpt": "FulfilmentWorker 'POST PaymentGateway /payments' status=ERROR duration=50ms: Timeout" },
+    { "id": "E3", "source_type": "span", "source_id": "0f1e2d3c4b5a6978", "excerpt": "PaymentGateway stub 'POST /payments' status=OK duration=180ms" }
+  ],
+  "alternative_hypotheses": [
+    { "hypothesis": "PaymentGateway is degraded and responding slowly (dependency_failure).", "rejected_because": "The gateway's own server span completes OK in 180 ms (E3), within its normal latency; the client gives up at 50 ms before the response arrives (E2)." }
+  ],
+  "confidence": 0.55,
+  "suspected_commits": [],
+  "recommended_fix": {
+    "description": "Manual investigation: compare PaymentGateway:TimeoutMs in appsettings.Production.json and any environment overrides with the expected 5000 ms, and check recent configuration deployments once change history is reachable.",
+    "files": []
+  },
+  "unavailable_evidence_categories": ["change"],
+  "recommendation": "manual_investigation"
+}

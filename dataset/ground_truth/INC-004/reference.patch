@@ -1,0 +1,69 @@
+diff --git a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+index 861403b..b45cfd3 100644
+--- a/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
++++ b/src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+@@ -30,7 +30,12 @@ public static class FulfilmentWorkerSetup
+                 http.BaseAddress = new Uri(options.BaseAddress);
+             })
+             .ConfigurePrimaryHttpMessageHandler(sp =>
+-                new StubInventoryHandler(sp.GetRequiredService<IOptions<InventoryApiOptions>>().Value.StubTransientFailures));
++                new StubInventoryHandler(sp.GetRequiredService<IOptions<InventoryApiOptions>>().Value.StubTransientFailures))
++            .AddHttpMessageHandler(sp =>
++            {
++                var options = sp.GetRequiredService<IOptions<InventoryApiOptions>>().Value;
++                return new TransientRetryHandler(options.MaxRetries, options.RetryBaseDelayMs);
++            });
+ 
+         services.AddHttpClient<PaymentGatewayClient>((sp, http) =>
+             {
+diff --git a/tests/FulfilmentWorker.Tests/InventoryRetryTests.cs b/tests/FulfilmentWorker.Tests/InventoryRetryTests.cs
+new file mode 100644
+index 0000000..e7df616
+--- /dev/null
++++ b/tests/FulfilmentWorker.Tests/InventoryRetryTests.cs
+@@ -0,0 +1,22 @@
++namespace SampleShop.FulfilmentWorker.Tests;
++
++/// <summary>Inventory API 503 bursts must be absorbed by client-side retries, not by broker redelivery.</summary>
++public class InventoryRetryTests
++{
++    [Fact]
++    public async Task Burst_of_transient_inventory_failures_does_not_dead_letter_the_order()
++    {
++        await using var shop = new SampleShopHarness(
++            new Dictionary<string, string?>
++            {
++                ["InventoryApi:StubTransientFailures"] = "3",
++                ["InventoryApi:MaxRetries"] = "3",
++            },
++            maxDeliveryCount: 2);
++
++        await shop.Orders.PlaceOrderAsync(SampleShopHarness.SampleRequest());
++
++        Assert.Equal(1, await shop.DrainAsync());
++        Assert.Empty(await shop.Bus.PeekDeadLettersAsync(OrderQueueWorker.OrdersQueue));
++    }
++}
+diff --git a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+index c5b3a63..9b9718f 100644
+--- a/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
++++ b/tests/FulfilmentWorker.Tests/OrderFlowTests.cs
+@@ -52,15 +52,16 @@ public class OrderFlowTests
+     }
+ 
+     [Fact]
+-    public async Task Transient_inventory_failures_are_retried_by_redelivery_and_the_order_completes()
++    public async Task Transient_inventory_failures_are_retried_and_the_order_completes()
+     {
+         await using var shop = new SampleShopHarness(new Dictionary<string, string?>
+         {
+             ["InventoryApi:StubTransientFailures"] = "2",
++            ["InventoryApi:MaxRetries"] = "3",
+         });
+         await shop.Orders.PlaceOrderAsync(SampleShopHarness.SampleRequest());
+ 
+-        Assert.Equal(3, await shop.DrainAsync());
++        Assert.Equal(1, await shop.DrainAsync());
+         Assert.Empty(await shop.Bus.PeekDeadLettersAsync(Queue));
+     }
+ 

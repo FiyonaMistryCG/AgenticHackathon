@@ -1,0 +1,10 @@
+{
+  "incident_id": "INC-004",
+  "title": "Order fulfilment failures during Inventory API degradation",
+  "timestamp": "2026-01-21T16:52:00Z",
+  "service": "FulfilmentWorker",
+  "severity": "Sev3",
+  "description": "Azure Monitor alert: FulfilmentWorker exception rate above threshold since 16:40 UTC and dead-lettered messages on queue 'orders'. The Inventory API reported short bursts of HTTP 503 at the same time; earlier 503 bursts did not cause dead-letters.",
+  "source": "azure-monitor (synthetic)",
+  "correlation_ids": []
+}

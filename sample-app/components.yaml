@@ -1,0 +1,56 @@
+# Component -> directory map for the SampleShop repository (paths relative to this file).
+# Read by the mock source-control adapter (service filter for list_commits) and by the
+# fix verifier's PathScope (Draft_Fix files must lie inside the affected components).
+#
+# Service-level entries include the shared libraries they depend on, so a change to
+# Shared.Contracts (e.g. a renamed OrderPlaced field) is in scope for either service.
+# Each component lists its own test project so reproduction tests stay in scope.
+components:
+  OrderService:
+    paths:
+      - src/OrderService
+      - tests/OrderService.Tests
+      - src/Shared.Contracts
+      - src/Shared.Messaging
+      - src/Shared.Observability
+      - contracts
+  FulfilmentWorker:
+    paths:
+      - src/FulfilmentWorker
+      - tests/FulfilmentWorker.Tests
+      - src/Shared.Contracts
+      - src/Shared.Messaging
+      - src/Shared.Observability
+      - contracts
+  OrderService/Pricing:
+    paths:
+      - src/OrderService/Pricing
+      - tests/OrderService.Tests
+  OrderService/Orders:
+    paths:
+      - src/OrderService/Orders
+      - tests/OrderService.Tests
+  FulfilmentWorker/OrderConsumer:
+    paths:
+      - src/FulfilmentWorker/Consumers
+      - tests/FulfilmentWorker.Tests
+  FulfilmentWorker/Dependencies:
+    paths:
+      - src/FulfilmentWorker/Dependencies
+      - src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+      - src/FulfilmentWorker/appsettings.json
+      - src/FulfilmentWorker/appsettings.Production.json
+      - tests/FulfilmentWorker.Tests
+  Shared.Contracts:
+    paths:
+      - src/Shared.Contracts
+      - contracts
+      - tests/Shared.Tests
+  Shared.Messaging:
+    paths:
+      - src/Shared.Messaging
+      - tests/Shared.Tests
+  Shared.Observability:
+    paths:
+      - src/Shared.Observability
+      - tests/Shared.Tests

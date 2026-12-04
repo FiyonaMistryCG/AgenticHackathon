@@ -1,0 +1,10 @@
+{
+  "conversation_key": "2160765b4b9b31d2a2c9f1518c882f16531e6138435ac48561850f24fb931136",
+  "prompt_hash": "fe15ede405bd16b04a791e743e191f4693b702146d08f3acdf77e172105fcb65",
+  "response": {
+    "content": "{\"tool\": \"get_diff_excerpt\", \"arguments\": {\"commit_id\": \"b77dbc5926967cda980af36ecda0c17d789ab45d\", \"paths\": [\"src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs\", \"src/FulfilmentWorker/FulfilmentWorkerSetup.cs\"], \"max_chars\": 1500}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

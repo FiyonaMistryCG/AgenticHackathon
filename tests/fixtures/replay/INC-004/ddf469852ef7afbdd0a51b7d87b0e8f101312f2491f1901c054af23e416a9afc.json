@@ -1,0 +1,10 @@
+{
+  "conversation_key": "2160765b4b9b31d2a2c9f1518c882f16531e6138435ac48561850f24fb931136",
+  "prompt_hash": "ddf469852ef7afbdd0a51b7d87b0e8f101312f2491f1901c054af23e416a9afc",
+  "response": {
+    "content": "{\"tool\": \"get_diff_excerpt\", \"arguments\": {\"commit_id\": \"a271cc093103a93b19b889babe429e3aa92e01d8\", \"paths\": [\"src/FulfilmentWorker/Consumers/OrderConsumer.cs\"], \"max_chars\": 1500}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

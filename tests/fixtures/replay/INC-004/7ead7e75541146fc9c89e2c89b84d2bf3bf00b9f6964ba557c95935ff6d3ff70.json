@@ -1,0 +1,10 @@
+{
+  "conversation_key": "0cc2bfea1656b8130f37f110fd94876ef3b36b5a0edd3c7940d23b147e9bb41f",
+  "prompt_hash": "7ead7e75541146fc9c89e2c89b84d2bf3bf00b9f6964ba557c95935ff6d3ff70",
+  "response": {
+    "content": "{\"tool\": \"first_failing_span\", \"arguments\": {}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

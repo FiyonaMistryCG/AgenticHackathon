@@ -1,0 +1,10 @@
+{
+  "conversation_key": "2160765b4b9b31d2a2c9f1518c882f16531e6138435ac48561850f24fb931136",
+  "prompt_hash": "7b9d3104c4cbef0d95abacf932daf122895c70e13fd01cde1d7826ff17f89c4a",
+  "response": {
+    "content": "{\"tool\": \"get_diff_excerpt\", \"arguments\": {\"commit_id\": \"f2688dd6f484ca7b65089eb4b400447f5b913067\", \"paths\": [\".gitattributes\", \".gitignore\", \".gitkeep\", \"Directory.Build.props\"], \"max_chars\": 1500}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

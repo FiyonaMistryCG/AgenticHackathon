@@ -1,0 +1,30 @@
+# Gitleaks configuration (also used by GitLab pipeline secret detection through
+# .gitlab/secret-detection-ruleset.toml).
+#
+# The Synthetic_Dataset and the masking tests deliberately contain FAKE secrets so the
+# masking hook can be exercised (Req 13.4). They are fictional by construction:
+# hosts on the reserved .invalid TLD, SharedAccessKeyName=i2f-synthetic, passwords
+# prefixed "Synth-", JWTs issued by sampleshop.invalid, and test values marked FAKE.
+# The allow-list below matches those markers on the LINE, not whole directories, so a
+# real credential added next to the fixtures is still reported.
+#
+# The kit's own pre-publish scan (`i2f package scan`, .i2f-scan-allow.yaml) validates
+# each value against the reserved fictional ranges and is the authoritative check.
+
+title = "incident-to-fix gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic fixtures in reserved fictional ranges"
+regexTarget = "line"
+regexes = [
+  '''sampleshop\.invalid''',
+  '''SharedAccessKeyName=i2f-synthetic''',
+  '''Password=Synth-''',
+  '''User Id=svc-synthetic;Password=''',
+  '''(?i)\bfake[A-Za-z0-9]*''',
+  # JWT payload starting {"sub":"synthetic-user- (base64url), issued by sampleshop.invalid
+  '''eyJ[A-Za-z0-9_\-]+\.eyJzdWIiOiJzeW50aGV0aWMtdXNl''',
+]

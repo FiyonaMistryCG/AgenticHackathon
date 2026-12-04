@@ -1,0 +1,6 @@
+# Third-party packages for the bundled engine (i2f_engine.py). Pinned to pyproject.toml.
+# Python 3.11+. `mask` needs none of these (PyYAML only if a custom rules file exists).
+#   python -m pip install -r requirements.txt
+pydantic==2.14.4
+jsonschema==4.26.0
+pyyaml==6.0.4

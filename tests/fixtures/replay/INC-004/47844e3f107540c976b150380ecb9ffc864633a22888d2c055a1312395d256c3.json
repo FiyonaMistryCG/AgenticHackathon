@@ -1,0 +1,10 @@
+{
+  "conversation_key": "0cc2bfea1656b8130f37f110fd94876ef3b36b5a0edd3c7940d23b147e9bb41f",
+  "prompt_hash": "47844e3f107540c976b150380ecb9ffc864633a22888d2c055a1312395d256c3",
+  "response": {
+    "content": "{\"tool\": \"get_logs\", \"arguments\": {\"limit\": 200}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 2
+}

@@ -1,0 +1,10 @@
+{
+  "conversation_key": "bbdd73b67763dacb8fac4e64e0bf9d957b0b0b75dd6efd1455208ae2ec305a2f",
+  "prompt_hash": "e432247b93b2ca596c48dfc93c6cc174b3f5d4b327f5e79101d3f471bc3e7ab0",
+  "response": {
+    "content": "{\"tool\": \"propose_patch\", \"arguments\": {\"patch\": \"diff --git a/src/OrderService/Pricing/DiscountCalculator.cs b/src/OrderService/Pricing/DiscountCalculator.cs\\nindex 6725753..3de4bc7 100644\\n--- a/src/OrderService/Pricing/DiscountCalculator.cs\\n+++ b/src/OrderService/Pricing/DiscountCalculator.cs\\n@@ -21,7 +21,7 @@ public sealed class DiscountCalculator\\n     /// <summary>Returns the discount amount (never more than the subtotal), rounded to 2 decimals.</summary>\\n     public decimal CalculateDiscount(decimal subtotal, string? couponCode)\\n     {\\n-        if (subtotal >= BulkOrderThreshold && couponCode!.Trim().Length == 0)\\n+        if (subtotal >= BulkOrderThreshold && string.IsNullOrWhiteSpace(couponCode))\\n         {\\n             return PercentOf(subtotal, BulkOrderPercentOff);\\n         }\\ndiff --git a/tests/OrderService.Tests/DiscountCalculatorTests.cs b/tests/OrderService.Tests/DiscountCalculatorTests.cs\\nindex 4795152..b96bf69 100644\\n--- a/tests/OrderService.Tests/DiscountCalculatorTests.cs\\n+++ b/tests/OrderService.Tests/DiscountCalculatorTests.cs\\n@@ -31,9 +31,10 @@ public class DiscountCalculatorTests\\n     }\\n \\n     [Theory]\\n+    [InlineData(null, 250.00, 12.50)]\\n     [InlineData(\\\"\\\", 120.00, 6.00)]\\n     [InlineData(\\\"   \\\", 100.00, 5.00)]\\n-    public void Large_order_without_coupon_gets_bulk_discount(string coupon, double subtotal, double expected)\\n+    public void Large_order_without_coupon_gets_bulk_discount(string? coupon, double subtotal, double expected)\\n     {\\n         Assert.Equal((decimal)expected, _calculator.CalculateDiscount((decimal)subtotal, coupon));\\n     }\\n\"}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 1
+}

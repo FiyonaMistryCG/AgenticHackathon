@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-005",
+  "title": "Payment calls fail with socket exhaustion under load after HttpClient was created per charge",
+  "failure_category": "resource_exhaustion",
+  "service": "FulfilmentWorker",
+  "root_cause": "The culprit commit replaced the IHttpClientFactory typed client for PaymentGatewayClient with a singleton that builds a new HttpClient and primary handler for every charge. Each handler is a separate connection pool and its socket stays in TIME_WAIT after disposal, so under sustained order volume the host's ephemeral port range is exhausted and charges fail with HttpRequestException (SocketException AddressAlreadyInUse); messages are retried and then dead-lettered with MaxDeliveryCountExceeded.",
+  "affected_components": ["FulfilmentWorker/Dependencies"],
+  "culprit": {
+    "commit_id": "b77dbc5926967cda980af36ecda0c17d789ab45d",
+    "subject": "refactor(payments): build HttpClient per charge so option changes apply without restart",
+    "author_alias": "dev-elm",
+    "patch": "culprit.patch",
+    "changed_files": [
+      "src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs",
+      "src/FulfilmentWorker/FulfilmentWorkerSetup.cs"
+    ],
+    "changed_symbols": [
+      "SampleShop.FulfilmentWorker.Dependencies.PaymentGatewayClient.ChargeAsync",
+      "SampleShop.FulfilmentWorker.Dependencies.PaymentGatewayClient..ctor",
+      "SampleShop.FulfilmentWorker.FulfilmentWorkerSetup.AddFulfilmentWorker"
+    ]
+  },
+  "reference_fix": {
+    "patch": "reference.patch",
+    "summary": "Restore the IHttpClientFactory typed client (AddHttpClient<PaymentGatewayClient> with the DependencyTransport primary handler and configured timeout) so connections are pooled, and add a load test with a small port range.",
+    "code_files": [
+      "src/FulfilmentWorker/Dependencies/PaymentGatewayClient.cs",
+      "src/FulfilmentWorker/FulfilmentWorkerSetup.cs"
+    ],
+    "test_files": ["tests/FulfilmentWorker.Tests/PaymentConnectionReuseTests.cs"],
+    "repro_filter": "FullyQualifiedName~PaymentConnectionReuseTests"
+  },
+  "acceptance_tests": {
+    "dir": "acceptance-tests",
+    "target_dir": "tests",
+    "files": ["FulfilmentWorker.Tests/Inc005AcceptanceTests.cs"],
+    "filter": "FullyQualifiedName~Inc005AcceptanceTests"
+  },
+  "scenario": "scenario.json"
+}

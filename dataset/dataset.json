@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "generator": "incident_to_fix.dataset.generator",
+  "generator_version": "1.0",
+  "seed": 2026,
+  "fictional": true,
+  "repository": {
+    "bundle": "repo.bundle",
+    "branch": "main",
+    "root": "sample-app",
+    "head": "06df0c21822f1aa2ce4c4e77c61ab53645854981",
+    "commits": 21
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-001",
+      "input": "incidents/INC-001/incident.json",
+      "logs": 123,
+      "spans": 338,
+      "dlq": 0,
+      "sensitive_labels": 12
+    },
+    {
+      "incident_id": "INC-002",
+      "input": "incidents/INC-002/incident.json",
+      "logs": 71,
+      "spans": 93,
+      "dlq": 31,
+      "sensitive_labels": 40
+    },
+    {
+      "incident_id": "INC-003",
+      "input": "incidents/INC-003/ticket.md",
+      "logs": 273,
+      "spans": 810,
+      "dlq": 27,
+      "sensitive_labels": 6
+    },
+    {
+      "incident_id": "INC-004",
+      "input": "incidents/INC-004/incident.json",
+      "logs": 83,
+      "spans": 80,
+      "dlq": 4,
+      "sensitive_labels": 6
+    },
+    {
+      "incident_id": "INC-005",
+      "input": "incidents/INC-005/ticket.md",
+      "logs": 647,
+      "spans": 1160,
+      "dlq": 58,
+      "sensitive_labels": 9
+    }
+  ],
+  "sensitive_labels": 73,
+  "files": {
+    "baseline.json": "be075101f4d536ea6bdd9cb1f49563ab083afa5d2635eb2435a85161b64ca910",
+    "incidents/INC-001/dlq.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "incidents/INC-001/incident.json": "edd69c53fc64d85b0c1994d74a9e8aa50ea340761cead34dad35c73a7999647d",
+    "incidents/INC-001/logs.jsonl": "ca0079ced3ace1192a7c7f65cedf996d9a75039c3423e204f34c6a06e82eff8d",
+    "incidents/INC-001/traces.jsonl": "7496a608154e84b209f1989594e30691cf51de942b4232cdc5dc109156f17f2c",
+    "incidents/INC-002/dlq.jsonl": "9dfcb2b5813d6d6a4bbb04c9ba48ca4f2f54d1ca36c784db43ed61317e48c615",
+    "incidents/INC-002/incident.json": "c5d4bed3d00d197b4de79b69fada13e633935d4615d4ed64a1f7d0bb8bb262f3",
+    "incidents/INC-002/logs.jsonl": "e9e7421fa212da1f3d515dde307a73b6f601251f4436f8c6b4e3f1382df56e7c",
+    "incidents/INC-002/traces.jsonl": "db82c1391b88c1a90f6c21c7a52fccb4bb85e9c2987f0e719d5480981d2813fe",
+    "incidents/INC-003/dlq.jsonl": "b2c710d86821c7cd7d6cf91e35fbd7181f7b9cdb21024373c1af78c23407ff74",
+    "incidents/INC-003/logs.jsonl": "a2e8d42032bb4b5150c37c03076cda769012bad1b178ad4c44f5231e71b6d6c8",
+    "incidents/INC-003/ticket.md": "a3906ea8e61f8f4ab5ba3b2a145649016e2eb2b77876e2e7462846e31ca4467b",
+    "incidents/INC-003/traces.jsonl": "4a9f8d275d493ee09dbbf5c37344db75690f39488a5b3625d23b32635f7355a1",
+    "incidents/INC-004/dlq.jsonl": "73afdf7d249cf091b950183def7ce2f75a087c77ed1b3afe99210b0026bc2aee",
+    "incidents/INC-004/incident.json": "4179aeccdd3d7b15e888be8ec6218f07caac8d48423f264deff6d1f50986ae6e",
+    "incidents/INC-004/logs.jsonl": "c8706b5d339ac188667a72327cd06c9f465081deaac4342d54805286b49ce87a",
+    "incidents/INC-004/traces.jsonl": "04bd1a091108b1a998ce1b28aa6eb1e07dc05550dde6c30b29ed247e0e340b0c",
+    "incidents/INC-005/dlq.jsonl": "e24d45f62e0ab739283a8b3428405bf093c838c1277cbcccd0d262e12368c9ad",
+    "incidents/INC-005/logs.jsonl": "292a719ec90445a18137ddd8c62ea6ff1146853c0cb41275eebd182c3aa42bda",
+    "incidents/INC-005/ticket.md": "c158d5f62f73b92ead0a55c6a0a77db4f3771df84a0c8b6be61ef7605a5a69ff",
+    "incidents/INC-005/traces.jsonl": "ec7a51a8a575cf0521bfd6520fc053bcd6a4e4eb65b576616a2c935c870b4764",
+    "labels/sensitive.jsonl": "e7d999dd4fe1f03f7606f2da17061674447da82054a6905ba75d33eb1865af86",
+    "repo.bundle": "7264a057c7edde1108f834e3d096db487f5a2de735661399e79bbe7f1c16e3da"
+  }
+}

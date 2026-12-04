@@ -1,0 +1,10 @@
+{
+  "conversation_key": "8cdbac90bc019e1f3ae56012b264b771418f9ab953aa8f2b13a0e170d0f7b3d1",
+  "prompt_hash": "8cdbac90bc019e1f3ae56012b264b771418f9ab953aa8f2b13a0e170d0f7b3d1",
+  "response": {
+    "content": "{\"tool\": \"read_source_file\", \"arguments\": {\"path\": \"src/Shared.Contracts/OrderPlaced.cs\"}}",
+    "finish_reason": "stop",
+    "model_id": "scripted-demo-v1"
+  },
+  "turn": 0
+}

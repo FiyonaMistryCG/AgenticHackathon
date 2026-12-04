@@ -1,0 +1,9 @@
+> i2f audit verify --run run_20261204T084628Z_fe23c985
+{
+  "run_id": "run_20261204T084628Z_fe23c985",
+  "intact": true,
+  "entries_checked": 76,
+  "first_broken_seq": null,
+  "reason": null
+}
+chain intact

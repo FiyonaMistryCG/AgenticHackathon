@@ -1,0 +1,10 @@
+{
+  "incident_id": "INC-001",
+  "title": "OrderService POST /orders 5xx rate above 5 %",
+  "timestamp": "2026-01-12T08:36:00Z",
+  "service": "OrderService",
+  "severity": "Sev2",
+  "description": "Azure Monitor alert: HTTP 500 rate on OrderService POST /orders rose from 0 % to 18 % at 08:30 UTC. Customers report checkout failures for large baskets. No OrderPlaced messages are published for the failed requests.",
+  "source": "azure-monitor (synthetic)",
+  "correlation_ids": []
+}

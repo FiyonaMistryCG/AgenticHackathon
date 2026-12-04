@@ -1,0 +1,20 @@
+# Allow-list for `i2f package scan` (pre-publish privacy and secret scan, task 21.1).
+#
+# Only list fixtures whose values are synthetic but cannot be shown fictional by value
+# (they deliberately sit OUTSIDE the reserved ranges so tests can prove the detectors and
+# `is_fictional` reject real-looking data). Keep paths to single files and categories to
+# exactly what the file needs; never allow-list a directory of real data.
+# Runs output, vault files and ground-truth copies in .apm/ cannot be allow-listed.
+version: 1
+allow:
+  - path: tests/test_dataset_generator.py
+    categories: [email, phone, national_id, infra_endpoint]
+    reason: >-
+      Negative examples asserting that is_fictional() rejects real-looking values
+      (a webmail address, a non-555-01xx phone, a valid-area SSN, a non-.invalid
+      Service Bus host). The values are invented and paired with a fake key.
+  - path: tests/test_masking.py
+    categories: [postal_address, mrn]
+    reason: >-
+      Detector samples for POSTAL_ADDRESS and MRN in formats outside the dataset's
+      fictional ranges, so the masking tests cover realistic shapes. Invented values.

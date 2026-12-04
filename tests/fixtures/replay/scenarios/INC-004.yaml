@@ -1,0 +1,31 @@
+# SCRIPTED DEMO SCENARIO - authored by the kit developers with knowledge of the seeded
+# defect. Read only by incident_to_fix.model.scripted.ScriptedDemoProvider when
+# recording replay fixtures; never reachable through i2f-tools. Not model output.
+incident_id: INC-004
+rca:
+  failure_category: dependency_failure
+  summary: >-
+    Short Inventory API HTTP 503 bursts now fail order fulfilment and dead-letter
+    messages; earlier bursts were absorbed.
+  statement: >-
+    Commit {top_commit} removed the TransientRetryHandler from the InventoryApiClient
+    HTTP pipeline. Transient 503 responses now surface immediately as
+    InventoryUnavailableException in OrderConsumer, so messages exhaust their deliveries
+    and are dead-lettered.
+  cite: [telemetry, dead_letter, change]
+  affected_components: [FulfilmentWorker/Dependencies]
+  confidence: 0.8
+  alternative_hypotheses:
+    - hypothesis: Sustained Inventory API outage.
+      rejected_because: >-
+        The 503s come in short bursts and earlier bursts of the same kind did not cause
+        dead-letters; only the client-side retry behaviour changed.
+  recommended_fix:
+    description: >-
+      Re-register TransientRetryHandler on the InventoryApiClient pipeline and add a
+      test that a transient 503 burst is retried.
+    files:
+      - src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+fix:
+  read_file: src/FulfilmentWorker/FulfilmentWorkerSetup.cs
+  patch_file: INC-004.fix.patch

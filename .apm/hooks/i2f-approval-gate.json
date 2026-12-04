@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|bash|powershell|edit|create|write|.*[Ss]hell.*|.*[Tt]erminal.*|.*[Pp]wsh.*|execute_.*|fs_.*|str_replace|delete_file|smart_relocate|semantic_rename|create_file|create_directory|.*replace_string.*|insert_edit_into_file|apply_patch|edit_.*|editFiles",
+        "hooks": [
+          { "type": "command", "command": "python ./scripts/i2f_approval_gate.py", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

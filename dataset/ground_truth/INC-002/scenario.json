@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-002",
+  "failure_category": "message_contract_mismatch",
+  "timeline": {
+    "culprit_committed_at": "2026-01-15T09:41:10Z",
+    "onset_at": "2026-01-15T09:58:02Z",
+    "alert_at": "2026-01-15T10:05:00Z",
+    "window_minutes": 30
+  },
+  "incident": {
+    "source_format": "alert_json",
+    "service": "FulfilmentWorker",
+    "severity": "Sev2",
+    "title": "orders dead-letter queue growing",
+    "description": "Azure Monitor alert: dead-letter message count on queue 'orders' exceeded 20 at 10:05 UTC. Orders placed since about 09:58 UTC are not being fulfilled. OrderService reports no errors."
+  },
+  "reproduction": {
+    "how": "Deploy OrderService from the culprit commit and FulfilmentWorker from the commit before it (version skew). OrderService serialises customerRef; the deployed v1 consumer rejects the unknown member and dead-letters each message with DeserializationFailed on its first delivery.",
+    "harness_test_project": "tests/FulfilmentWorker.Tests",
+    "producer_version": "culprit",
+    "consumer_version": "parent_of_culprit",
+    "worker_settings": {},
+    "failing_request": {"customerId": "cust-0042", "items": [{"sku": "SKU-TEE-L", "quantity": 1}], "couponCode": null}
+  },
+  "traffic": {"failing_requests": 31, "healthy_requests": 0},
+  "symptoms": {
+    "logs": [
+      {
+        "service": "FulfilmentWorker",
+        "component": "SampleShop.FulfilmentWorker.Consumers.OrderConsumer",
+        "level": "Error",
+        "message": "Message {message_id} violates the OrderPlaced v1 contract",
+        "exception_type": "SampleShop.Contracts.ContractViolationException",
+        "exception_message": "OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.",
+        "stack": [
+          "at SampleShop.Contracts.ContractSerializer.DeserializeOrderPlaced(String json) in /app/src/Shared.Contracts/ContractSerializer.cs:line 33",
+          "at SampleShop.FulfilmentWorker.Consumers.OrderConsumer.HandleAsync(BusMessage message, CancellationToken cancellationToken) in /app/src/FulfilmentWorker/Consumers/OrderConsumer.cs:line 30",
+          "at System.Text.Json.ThrowHelper.ThrowJsonException_UnmappedJsonProperty(Type type, String unmappedPropertyName)"
+        ],
+        "per": "failing_request"
+      },
+      {
+        "service": "OrderService",
+        "component": "SampleShop.OrderService.Orders.OrderPlacementService",
+        "level": "Information",
+        "message": "Order {order_id} placed with {line_count} line(s), total {total_amount} EUR",
+        "per": "failing_request"
+      },
+      {
+        "service": "FulfilmentWorker",
+        "component": "SampleShop.Messaging.MessagePump",
+        "level": "Information",
+        "message": "MessagePump: subscription 'payments' processed {count} messages, 0 failures",
+        "per": "window"
+      }
+    ],
+    "spans": [
+      {"service": "OrderService", "operation": "PlaceOrder", "kind": "internal", "status": "UNSET", "per": "failing_request"},
+      {"service": "OrderService", "operation": "orders publish", "kind": "producer", "parent": "PlaceOrder", "status": "UNSET", "attributes": {"messaging.system": "servicebus", "messaging.destination.name": "orders"}, "per": "failing_request"},
+      {"service": "FulfilmentWorker", "operation": "orders process", "kind": "consumer", "parent": "orders publish", "status": "ERROR", "status_description": "DeserializationFailed: OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.", "attributes": {"messaging.system": "servicebus", "messaging.destination.name": "orders", "messaging.servicebus.message.delivery_count": "1"}, "per": "failing_request"}
+    ],
+    "dlq": {
+      "entity": "orders",
+      "dead_letter_reason": "DeserializationFailed",
+      "dead_letter_error_description": "OrderPlaced v1 deserialisation failed: The JSON property 'customerRef' could not be mapped to any .NET member contained in type 'SampleShop.Contracts.OrderPlaced'.",
+      "delivery_count": 1,
+      "application_properties": ["traceparent", "Diagnostic-Id", "correlationId", "messageType", "contractVersion"],
+      "body_template": {"orderId": "{order_id}", "customerRef": "{customer_ref}", "items": [{"sku": "SKU-TEE-L", "quantity": 1}], "couponCode": null, "totalAmount": 19.99, "currency": "EUR", "placedAt": "{placed_at}"},
+      "per": "failing_request"
+    }
+  },
+  "sensitive_data_templates": [
+    {"service": "FulfilmentWorker", "component": "SampleShop.FulfilmentWorker.Consumers.OrderConsumer", "level": "Warning", "message": "Customer {PERSON_NAME} (DOB {DATE_OF_BIRTH}, national id {NATIONAL_ID}) has {count} unfulfilled orders"},
+    {"dlq_body_field": "customerRef", "category": "PERSON_NAME"}
+  ],
+  "noise_commits": [
+    {"subject": "test(messaging): cover abandon after lock expiry", "files": ["tests/Shared.Tests/InMemoryMessageBusTests.cs"]},
+    {"subject": "chore(observability): include service version in resource", "files": ["src/Shared.Observability/SampleShopTelemetry.cs"]}
+  ],
+  "notes": "Consumer-side contract violations are dead-lettered immediately with DeserializationFailed (delivery count 1); the rca-triage example for INC-002 shows MaxDeliveryCountExceeded after 10 deliveries and a JsonException missing 'customerId', which differs from this sample app's behaviour."
+}
